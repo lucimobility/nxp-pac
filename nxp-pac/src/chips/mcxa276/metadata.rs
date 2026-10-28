@@ -8737,7 +8737,12 @@ pub const PERIPHERALS: &[Peripheral] = &[
             mux: "DMA3",
             request: 65,
         }],
-        gate: None,
+        gate: Some(Gate {
+            enable: "mrcc_glb_cc0",
+            reset: Some("mrcc_glb_rst0"),
+            config: None,
+            bit: "qdc0",
+        }),
     },
     Peripheral {
         name: "EQDC1",
@@ -8750,7 +8755,12 @@ pub const PERIPHERALS: &[Peripheral] = &[
             mux: "DMA3",
             request: 66,
         }],
-        gate: None,
+        gate: Some(Gate {
+            enable: "mrcc_glb_cc0",
+            reset: Some("mrcc_glb_rst0"),
+            config: None,
+            bit: "qdc1",
+        }),
     },
     Peripheral {
         name: "RESET",
@@ -10432,7 +10442,12 @@ pub const PERIPHERALS: &[Peripheral] = &[
         }],
         flexcomm: None,
         dma_muxing: &[],
-        gate: None,
+        gate: Some(Gate {
+            enable: "mrcc_glb_cc0",
+            reset: Some("mrcc_glb_rst0"),
+            config: Some("UsbConfig"),
+            bit: "usb0",
+        }),
     },
     Peripheral {
         name: "UTICK0",

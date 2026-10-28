@@ -169,6 +169,71 @@ block/Inputmux:
       stride: 4
     byte_offset: 1760
     fieldset: FlexioTrig
+  # QDC input selects are only present on MCXA2xx (the MCXA5xx has no eQDC).
+  - name: qdc0_trig
+    description: QDC0 TRIG input connections.
+    byte_offset: 864
+    fieldset: Qdc
+  - name: qdc0_home
+    description: QDC0 HOME input connections.
+    byte_offset: 868
+    fieldset: Qdc
+  - name: qdc0_index
+    description: QDC0 INDEX input connections.
+    byte_offset: 872
+    fieldset: Qdc
+  - name: qdc0_phaseb
+    description: QDC0 PHASEB input connections.
+    byte_offset: 876
+    fieldset: Qdc
+  - name: qdc0_phasea
+    description: QDC0 PHASEA input connections.
+    byte_offset: 880
+    fieldset: Qdc
+  - name: qdc0_icap1
+    description: QDC0 ICAP1 input connections.
+    byte_offset: 884
+    fieldset: Qdc
+  - name: qdc0_icap2
+    description: QDC0 ICAP2 input connections.
+    byte_offset: 888
+    fieldset: Qdc
+  - name: qdc0_icap3
+    description: QDC0 ICAP3 input connections.
+    byte_offset: 892
+    fieldset: Qdc
+  - name: qdc1_trig
+    description: QDC1 TRIG input connections.
+    byte_offset: 896
+    fieldset: Qdc
+  - name: qdc1_home
+    description: QDC1 HOME input connections.
+    byte_offset: 900
+    fieldset: Qdc
+  - name: qdc1_index
+    description: QDC1 INDEX input connections.
+    byte_offset: 904
+    fieldset: Qdc
+  - name: qdc1_phaseb
+    description: QDC1 PHASEB input connections.
+    byte_offset: 908
+    fieldset: Qdc
+  - name: qdc1_phasea
+    description: QDC1 PHASEA input connections.
+    byte_offset: 912
+    fieldset: Qdc
+  - name: qdc1_icap1
+    description: QDC1 ICAP1 input connections.
+    byte_offset: 916
+    fieldset: Qdc
+  - name: qdc1_icap2
+    description: QDC1 ICAP2 input connections.
+    byte_offset: 920
+    fieldset: Qdc
+  - name: qdc1_icap3
+    description: QDC1 ICAP3 input connections.
+    byte_offset: 924
+    fieldset: Qdc
 fieldset/AdcTrig:
   description: ADC Trigger input connections.
   fields:
@@ -289,6 +354,13 @@ fieldset/Lpuart:
     bit_offset: 0
     bit_size: 6
     enum: LpuartInp
+fieldset/Qdc:
+  description: QDC input connections.
+  fields:
+  - name: inp
+    description: Input source select, see the QDC input connections table in the INPUTMUX chapter.
+    bit_offset: 0
+    bit_size: 7
 fieldset/SmartDmaTrig:
   description: SmartDMA Trigger Input Connections.
   fields:

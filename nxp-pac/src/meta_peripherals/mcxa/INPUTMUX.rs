@@ -180,6 +180,86 @@ impl Inputmux {
     pub const fn dac1_trig(self) -> crate::pac::common::Reg<DacTrig, crate::pac::common::RW> {
         unsafe { crate::pac::common::Reg::from_ptr(self.ptr.wrapping_add(0x0320usize) as _) }
     }
+    #[doc = "QDC0 TRIG input connections."]
+    #[inline(always)]
+    pub const fn qdc0_trig(self) -> crate::pac::common::Reg<Qdc, crate::pac::common::RW> {
+        unsafe { crate::pac::common::Reg::from_ptr(self.ptr.wrapping_add(0x0360usize) as _) }
+    }
+    #[doc = "QDC0 HOME input connections."]
+    #[inline(always)]
+    pub const fn qdc0_home(self) -> crate::pac::common::Reg<Qdc, crate::pac::common::RW> {
+        unsafe { crate::pac::common::Reg::from_ptr(self.ptr.wrapping_add(0x0364usize) as _) }
+    }
+    #[doc = "QDC0 INDEX input connections."]
+    #[inline(always)]
+    pub const fn qdc0_index(self) -> crate::pac::common::Reg<Qdc, crate::pac::common::RW> {
+        unsafe { crate::pac::common::Reg::from_ptr(self.ptr.wrapping_add(0x0368usize) as _) }
+    }
+    #[doc = "QDC0 PHASEB input connections."]
+    #[inline(always)]
+    pub const fn qdc0_phaseb(self) -> crate::pac::common::Reg<Qdc, crate::pac::common::RW> {
+        unsafe { crate::pac::common::Reg::from_ptr(self.ptr.wrapping_add(0x036cusize) as _) }
+    }
+    #[doc = "QDC0 PHASEA input connections."]
+    #[inline(always)]
+    pub const fn qdc0_phasea(self) -> crate::pac::common::Reg<Qdc, crate::pac::common::RW> {
+        unsafe { crate::pac::common::Reg::from_ptr(self.ptr.wrapping_add(0x0370usize) as _) }
+    }
+    #[doc = "QDC0 ICAP1 input connections."]
+    #[inline(always)]
+    pub const fn qdc0_icap1(self) -> crate::pac::common::Reg<Qdc, crate::pac::common::RW> {
+        unsafe { crate::pac::common::Reg::from_ptr(self.ptr.wrapping_add(0x0374usize) as _) }
+    }
+    #[doc = "QDC0 ICAP2 input connections."]
+    #[inline(always)]
+    pub const fn qdc0_icap2(self) -> crate::pac::common::Reg<Qdc, crate::pac::common::RW> {
+        unsafe { crate::pac::common::Reg::from_ptr(self.ptr.wrapping_add(0x0378usize) as _) }
+    }
+    #[doc = "QDC0 ICAP3 input connections."]
+    #[inline(always)]
+    pub const fn qdc0_icap3(self) -> crate::pac::common::Reg<Qdc, crate::pac::common::RW> {
+        unsafe { crate::pac::common::Reg::from_ptr(self.ptr.wrapping_add(0x037cusize) as _) }
+    }
+    #[doc = "QDC1 TRIG input connections."]
+    #[inline(always)]
+    pub const fn qdc1_trig(self) -> crate::pac::common::Reg<Qdc, crate::pac::common::RW> {
+        unsafe { crate::pac::common::Reg::from_ptr(self.ptr.wrapping_add(0x0380usize) as _) }
+    }
+    #[doc = "QDC1 HOME input connections."]
+    #[inline(always)]
+    pub const fn qdc1_home(self) -> crate::pac::common::Reg<Qdc, crate::pac::common::RW> {
+        unsafe { crate::pac::common::Reg::from_ptr(self.ptr.wrapping_add(0x0384usize) as _) }
+    }
+    #[doc = "QDC1 INDEX input connections."]
+    #[inline(always)]
+    pub const fn qdc1_index(self) -> crate::pac::common::Reg<Qdc, crate::pac::common::RW> {
+        unsafe { crate::pac::common::Reg::from_ptr(self.ptr.wrapping_add(0x0388usize) as _) }
+    }
+    #[doc = "QDC1 PHASEB input connections."]
+    #[inline(always)]
+    pub const fn qdc1_phaseb(self) -> crate::pac::common::Reg<Qdc, crate::pac::common::RW> {
+        unsafe { crate::pac::common::Reg::from_ptr(self.ptr.wrapping_add(0x038cusize) as _) }
+    }
+    #[doc = "QDC1 PHASEA input connections."]
+    #[inline(always)]
+    pub const fn qdc1_phasea(self) -> crate::pac::common::Reg<Qdc, crate::pac::common::RW> {
+        unsafe { crate::pac::common::Reg::from_ptr(self.ptr.wrapping_add(0x0390usize) as _) }
+    }
+    #[doc = "QDC1 ICAP1 input connections."]
+    #[inline(always)]
+    pub const fn qdc1_icap1(self) -> crate::pac::common::Reg<Qdc, crate::pac::common::RW> {
+        unsafe { crate::pac::common::Reg::from_ptr(self.ptr.wrapping_add(0x0394usize) as _) }
+    }
+    #[doc = "QDC1 ICAP2 input connections."]
+    #[inline(always)]
+    pub const fn qdc1_icap2(self) -> crate::pac::common::Reg<Qdc, crate::pac::common::RW> {
+        unsafe { crate::pac::common::Reg::from_ptr(self.ptr.wrapping_add(0x0398usize) as _) }
+    }
+    #[doc = "QDC1 ICAP3 input connections."]
+    #[inline(always)]
+    pub const fn qdc1_icap3(self) -> crate::pac::common::Reg<Qdc, crate::pac::common::RW> {
+        unsafe { crate::pac::common::Reg::from_ptr(self.ptr.wrapping_add(0x039cusize) as _) }
+    }
     #[doc = "AOI0 trigger input connections 0."]
     #[inline(always)]
     pub const fn aoi0_input(
@@ -810,6 +890,41 @@ impl core::fmt::Debug for Lpuart {
 impl defmt::Format for Lpuart {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(f, "Lpuart {{ inp: {:?} }}", self.inp())
+    }
+}
+#[doc = "QDC input connections."]
+#[repr(transparent)]
+#[derive(Copy, Clone, Eq, PartialEq)]
+pub struct Qdc(pub u32);
+impl Qdc {
+    #[doc = "Input source select, see the QDC input connections table in the INPUTMUX chapter."]
+    #[must_use]
+    #[inline(always)]
+    pub const fn inp(&self) -> u8 {
+        let val = (self.0 >> 0usize) & 0x7f;
+        val as u8
+    }
+    #[doc = "Input source select, see the QDC input connections table in the INPUTMUX chapter."]
+    #[inline(always)]
+    pub const fn set_inp(&mut self, val: u8) {
+        self.0 = (self.0 & !(0x7f << 0usize)) | (((val as u32) & 0x7f) << 0usize);
+    }
+}
+impl Default for Qdc {
+    #[inline(always)]
+    fn default() -> Qdc {
+        Qdc(0)
+    }
+}
+impl core::fmt::Debug for Qdc {
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+        f.debug_struct("Qdc").field("inp", &self.inp()).finish()
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for Qdc {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(f, "Qdc {{ inp: {=u8:?} }}", self.inp())
     }
 }
 #[doc = "SmartDMA Trigger Input Connections."]

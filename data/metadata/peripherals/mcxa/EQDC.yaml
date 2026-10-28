@@ -1,0 +1,787 @@
+# Derived from the MCXA256 SVD; single-bit enums replaced by bool fields.
+block/Eqdc:
+  description: Enhanced Quadrature Decoder (eQDC).
+  items:
+  - name: ctrl
+    description: Control Register.
+    byte_offset: 0
+    bit_size: 16
+    fieldset: Ctrl
+  - name: ctrl2
+    description: Control 2 Register.
+    byte_offset: 2
+    bit_size: 16
+    fieldset: Ctrl2
+  - name: filt
+    description: Input Filter Register.
+    byte_offset: 4
+    bit_size: 16
+    fieldset: Filt
+  - name: lastedge
+    description: Last Edge Time Register.
+    byte_offset: 6
+    access: Read
+    bit_size: 16
+    fieldset: Lastedge
+  - name: posdper
+    description: Position Difference Period Counter Register.
+    byte_offset: 8
+    access: Read
+    bit_size: 16
+    fieldset: Posdper
+  - name: posdperbfr
+    description: Position Difference Period Buffer Register.
+    byte_offset: 10
+    access: Read
+    bit_size: 16
+    fieldset: Posdperbfr
+  - name: upos
+    description: Upper Position Counter Register.
+    byte_offset: 12
+    bit_size: 16
+    fieldset: Upos
+  - name: lpos
+    description: Lower Position Counter Register.
+    byte_offset: 14
+    bit_size: 16
+    fieldset: Lpos
+  - name: posd
+    description: Position Difference Counter Register.
+    byte_offset: 16
+    bit_size: 16
+    fieldset: Posd
+  - name: posdh
+    description: Position Difference Hold Register.
+    byte_offset: 18
+    access: Read
+    bit_size: 16
+    fieldset: Posdh
+  - name: uposh
+    description: Upper Position Hold Register.
+    byte_offset: 20
+    access: Read
+    bit_size: 16
+    fieldset: Uposh
+  - name: lposh
+    description: Lower Position Hold Register.
+    byte_offset: 22
+    access: Read
+    bit_size: 16
+    fieldset: Lposh
+  - name: lastedgeh
+    description: Last Edge Time Hold Register.
+    byte_offset: 24
+    access: Read
+    bit_size: 16
+    fieldset: Lastedgeh
+  - name: posdperh
+    description: Position Difference Period Hold Register.
+    byte_offset: 26
+    access: Read
+    bit_size: 16
+    fieldset: Posdperh
+  - name: revh
+    description: Revolution Hold Register.
+    byte_offset: 28
+    access: Read
+    bit_size: 16
+    fieldset: Revh
+  - name: rev
+    description: Revolution Counter Register.
+    byte_offset: 30
+    bit_size: 16
+    fieldset: Rev
+  - name: uinit
+    description: Upper Initialization Register.
+    byte_offset: 32
+    bit_size: 16
+    fieldset: Uinit
+  - name: linit
+    description: Lower Initialization Register.
+    byte_offset: 34
+    bit_size: 16
+    fieldset: Linit
+  - name: umod
+    description: Upper Modulus Register.
+    byte_offset: 36
+    bit_size: 16
+    fieldset: Umod
+  - name: lmod
+    description: Lower Modulus Register.
+    byte_offset: 38
+    bit_size: 16
+    fieldset: Lmod
+  - name: ucomp0
+    description: Upper Position Compare Register 0.
+    byte_offset: 40
+    bit_size: 16
+    fieldset: Ucomp0
+  - name: lcomp0
+    description: Lower Position Compare Register 0.
+    byte_offset: 42
+    bit_size: 16
+    fieldset: Lcomp0
+  - name: ucomp1
+    description: Upper Position Compare 1.
+    byte_offset: 44
+    access: Write
+    bit_size: 16
+    fieldset: Ucomp1
+  - name: uposh1
+    description: Upper Position Holder Register 1.
+    byte_offset: 44
+    access: Read
+    bit_size: 16
+    fieldset: Uposh1
+  - name: lcomp1
+    description: Lower Position Compare 1.
+    byte_offset: 46
+    access: Write
+    bit_size: 16
+    fieldset: Lcomp1
+  - name: lposh1
+    description: Lower Position Holder Register 1.
+    byte_offset: 46
+    access: Read
+    bit_size: 16
+    fieldset: Lposh1
+  - name: ucomp2
+    description: Upper Position Compare 2.
+    byte_offset: 48
+    access: Write
+    bit_size: 16
+    fieldset: Ucomp2
+  - name: uposh2
+    description: Upper Position Holder Register 3.
+    byte_offset: 48
+    access: Read
+    bit_size: 16
+    fieldset: Uposh2
+  - name: lcomp2
+    description: Lower Position Compare 2.
+    byte_offset: 50
+    access: Write
+    bit_size: 16
+    fieldset: Lcomp2
+  - name: lposh2
+    description: Lower Position Holder Register 2.
+    byte_offset: 50
+    access: Read
+    bit_size: 16
+    fieldset: Lposh2
+  - name: ucomp3
+    description: Upper Position Compare 3.
+    byte_offset: 52
+    access: Write
+    bit_size: 16
+    fieldset: Ucomp3
+  - name: uposh3
+    description: Upper Position Holder Register 3.
+    byte_offset: 52
+    access: Read
+    bit_size: 16
+    fieldset: Uposh3
+  - name: lcomp3
+    description: Lower Position Compare 3.
+    byte_offset: 54
+    access: Write
+    bit_size: 16
+    fieldset: Lcomp3
+  - name: lposh3
+    description: Lower Position Holder Register 3.
+    byte_offset: 54
+    access: Read
+    bit_size: 16
+    fieldset: Lposh3
+  - name: intctrl
+    description: Interrupt Control Register.
+    byte_offset: 56
+    bit_size: 16
+    fieldset: Intctrl
+  - name: wtr
+    description: Watchdog Timeout Register.
+    byte_offset: 58
+    bit_size: 16
+    fieldset: Wtr
+  - name: imr
+    description: Input Monitor Register.
+    byte_offset: 60
+    bit_size: 16
+    fieldset: Imr
+  - name: tst
+    description: Test Register.
+    byte_offset: 62
+    bit_size: 16
+    fieldset: Tst
+  - name: uverid
+    description: Upper VERID.
+    byte_offset: 80
+    access: Read
+    bit_size: 16
+    fieldset: Uverid
+  - name: lverid
+    description: Lower VERID.
+    byte_offset: 82
+    access: Read
+    bit_size: 16
+    fieldset: Lverid
+fieldset/Ctrl:
+  description: Control Register.
+  bit_size: 16
+  fields:
+  - name: ldok
+    description: Load Okay.
+    bit_offset: 0
+    bit_size: 1
+  - name: dmaen
+    description: DMA Enable.
+    bit_offset: 1
+    bit_size: 1
+  - name: wde
+    description: Watchdog Enable.
+    bit_offset: 2
+    bit_size: 1
+  - name: wdie
+    description: Watchdog Timeout Interrupt Enable.
+    bit_offset: 3
+    bit_size: 1
+  - name: wdirq
+    description: Watchdog Timeout Interrupt Request.
+    bit_offset: 4
+    bit_size: 1
+  - name: xne
+    description: Select Positive/Negative Edge of INDEX/PRESET Pulse.
+    bit_offset: 5
+    bit_size: 1
+  - name: xip
+    description: INDEX Triggered Initialization of Position Counters UPOS and LPOS.
+    bit_offset: 6
+    bit_size: 1
+  - name: xie
+    description: INDEX/PRESET Pulse Interrupt Enable.
+    bit_offset: 7
+    bit_size: 1
+  - name: xirq
+    description: INDEX/PRESET Pulse Interrupt Request.
+    bit_offset: 8
+    bit_size: 1
+  - name: ph1
+    description: Enable Single Phase Mode.
+    bit_offset: 9
+    bit_size: 1
+  - name: rev
+    description: Enable Reverse Direction Counting.
+    bit_offset: 10
+    bit_size: 1
+  - name: swip
+    description: Software-Triggered Initialization of Position Counters UPOS and LPOS.
+    bit_offset: 11
+    bit_size: 1
+  - name: hne
+    description: Use Negative Edge of HOME/ENABLE Input.
+    bit_offset: 12
+    bit_size: 1
+  - name: hip
+    description: Enable HOME to Initialize Position Counter UPOS/LPOS.
+    bit_offset: 13
+    bit_size: 1
+  - name: hie
+    description: HOME/ENABLE Interrupt Enable.
+    bit_offset: 14
+    bit_size: 1
+  - name: hirq
+    description: HOME/ENABLE Signal Transition Interrupt Request.
+    bit_offset: 15
+    bit_size: 1
+fieldset/Ctrl2:
+  description: Control 2 Register.
+  bit_size: 16
+  fields:
+  - name: updhld
+    description: Update Hold Registers.
+    bit_offset: 0
+    bit_size: 1
+  - name: updpos
+    description: Update Position Registers.
+    bit_offset: 1
+    bit_size: 1
+  - name: opmode
+    description: Operation Mode Select.
+    bit_offset: 2
+    bit_size: 1
+  - name: ldmod
+    description: Buffered Register Load (Update) Mode Select.
+    bit_offset: 3
+    bit_size: 1
+  - name: revmod
+    description: Revolution Counter Modulus Enable.
+    bit_offset: 8
+    bit_size: 1
+  - name: outctl
+    description: Output Control.
+    bit_offset: 9
+    bit_size: 1
+  - name: pmen
+    description: Period measurement function enable.
+    bit_offset: 10
+    bit_size: 1
+  - name: emip
+    description: Enables/disables the position counter to be initialized by Index Event Edge Mark.
+    bit_offset: 11
+    bit_size: 1
+  - name: initpos
+    description: Initial Position Register.
+    bit_offset: 12
+    bit_size: 1
+  - name: once
+    description: Count Once.
+    bit_offset: 13
+    bit_size: 1
+  - name: cmode
+    description: Counting Mode.
+    bit_offset: 14
+    bit_size: 2
+fieldset/Filt:
+  description: Input Filter Register.
+  bit_size: 16
+  fields:
+  - name: filt_per
+    description: Input Filter Sample Period.
+    bit_offset: 0
+    bit_size: 8
+  - name: filt_cnt
+    description: Input Filter Sample Count.
+    bit_offset: 8
+    bit_size: 3
+  - name: filt_cs
+    description: Filter Clock Source selection.
+    bit_offset: 11
+    bit_size: 1
+  - name: prsc
+    description: Prescaler.
+    bit_offset: 12
+    bit_size: 4
+fieldset/Imr:
+  description: Input Monitor Register.
+  bit_size: 16
+  fields:
+  - name: home_enable
+    description: HOME_ENABLE.
+    bit_offset: 0
+    bit_size: 1
+  - name: index_preset
+    description: INDEX_PRESET.
+    bit_offset: 1
+    bit_size: 1
+  - name: phb
+    description: PHB.
+    bit_offset: 2
+    bit_size: 1
+  - name: pha
+    description: PHA.
+    bit_offset: 3
+    bit_size: 1
+  - name: fhom_ena
+    description: filter operation on HOME/ENABLE input.
+    bit_offset: 4
+    bit_size: 1
+  - name: find_pre
+    description: filter operation on INDEX/PRESET input.
+    bit_offset: 5
+    bit_size: 1
+  - name: fphb
+    description: filter operation on PHASEB input.
+    bit_offset: 6
+    bit_size: 1
+  - name: fpha
+    description: filter operation on PHASEA input.
+    bit_offset: 7
+    bit_size: 1
+  - name: cmpf0
+    description: Position Compare 0 Flag Output.
+    bit_offset: 8
+    bit_size: 1
+  - name: cmp1f
+    description: Position Compare1 Flag Output.
+    bit_offset: 9
+    bit_size: 1
+  - name: cmp2f
+    description: Position Compare2 Flag Output.
+    bit_offset: 10
+    bit_size: 1
+  - name: cmp3f
+    description: Position Compare3 Flag Output.
+    bit_offset: 11
+    bit_size: 1
+  - name: dirh
+    description: Count Direction Flag Hold.
+    bit_offset: 14
+    bit_size: 1
+  - name: dir
+    description: Count Direction Flag Output.
+    bit_offset: 15
+    bit_size: 1
+fieldset/Intctrl:
+  description: Interrupt Control Register.
+  bit_size: 16
+  fields:
+  - name: sabie
+    description: Simultaneous PHASEA and PHASEB Change Interrupt Enable.
+    bit_offset: 0
+    bit_size: 1
+  - name: sabirq
+    description: Simultaneous PHASEA and PHASEB Change Interrupt Request.
+    bit_offset: 1
+    bit_size: 1
+  - name: dirie
+    description: Count direction change interrupt enable.
+    bit_offset: 2
+    bit_size: 1
+  - name: dirirq
+    description: Count direction change interrupt.
+    bit_offset: 3
+    bit_size: 1
+  - name: ruie
+    description: Roll-under Interrupt Enable.
+    bit_offset: 4
+    bit_size: 1
+  - name: ruirq
+    description: Roll-under Interrupt Request.
+    bit_offset: 5
+    bit_size: 1
+  - name: roie
+    description: Roll-over Interrupt Enable.
+    bit_offset: 6
+    bit_size: 1
+  - name: roirq
+    description: Roll-over Interrupt Request.
+    bit_offset: 7
+    bit_size: 1
+  - name: cmp0ie
+    description: Compare 0 Interrupt Enable.
+    bit_offset: 8
+    bit_size: 1
+  - name: cmp0irq
+    description: Compare 0 Interrupt Request.
+    bit_offset: 9
+    bit_size: 1
+  - name: cmp1ie
+    description: Compare1 Interrupt Enable.
+    bit_offset: 10
+    bit_size: 1
+  - name: cmp1irq
+    description: Compare1 Interrupt Request.
+    bit_offset: 11
+    bit_size: 1
+  - name: cmp2ie
+    description: Compare2 Interrupt Enable.
+    bit_offset: 12
+    bit_size: 1
+  - name: cmp2irq
+    description: Compare2 Interrupt Request.
+    bit_offset: 13
+    bit_size: 1
+  - name: cmp3ie
+    description: Compare3 Interrupt Enable.
+    bit_offset: 14
+    bit_size: 1
+  - name: cmp3irq
+    description: Compare3 Interrupt Request.
+    bit_offset: 15
+    bit_size: 1
+fieldset/Lastedge:
+  description: Last Edge Time Register.
+  bit_size: 16
+  fields:
+  - name: lastedge
+    description: Last Edge Time Counter.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Lastedgeh:
+  description: Last Edge Time Hold Register.
+  bit_size: 16
+  fields:
+  - name: lastedgeh
+    description: Last Edge Time Hold.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Lcomp0:
+  description: Lower Position Compare Register 0.
+  bit_size: 16
+  fields:
+  - name: lcomp0
+    description: LCOMP0.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Lcomp1:
+  description: Lower Position Compare 1.
+  bit_size: 16
+  fields:
+  - name: lcomp1
+    description: LCOMP1.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Lcomp2:
+  description: Lower Position Compare 2.
+  bit_size: 16
+  fields:
+  - name: lcomp2
+    description: LCOMP2.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Lcomp3:
+  description: Lower Position Compare 3.
+  bit_size: 16
+  fields:
+  - name: lcomp3
+    description: LCOMP3.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Linit:
+  description: Lower Initialization Register.
+  bit_size: 16
+  fields:
+  - name: init
+    description: INIT.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Lmod:
+  description: Lower Modulus Register.
+  bit_size: 16
+  fields:
+  - name: mod_
+    description: MOD.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Lpos:
+  description: Lower Position Counter Register.
+  bit_size: 16
+  fields:
+  - name: pos
+    description: POS.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Lposh:
+  description: Lower Position Hold Register.
+  bit_size: 16
+  fields:
+  - name: lposh
+    description: POSH.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Lposh1:
+  description: Lower Position Holder Register 1.
+  bit_size: 16
+  fields:
+  - name: lposh1
+    description: LPOSH1.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Lposh2:
+  description: Lower Position Holder Register 2.
+  bit_size: 16
+  fields:
+  - name: lposh2
+    description: LPOSH2.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Lposh3:
+  description: Lower Position Holder Register 3.
+  bit_size: 16
+  fields:
+  - name: lposh3
+    description: LPOSH3.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Lverid:
+  description: Lower VERID.
+  bit_size: 16
+  fields:
+  - name: lverid
+    description: LVERID.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Posd:
+  description: Position Difference Counter Register.
+  bit_size: 16
+  fields:
+  - name: posd
+    description: POSD.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Posdh:
+  description: Position Difference Hold Register.
+  bit_size: 16
+  fields:
+  - name: posdh
+    description: POSDH.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Posdper:
+  description: Position Difference Period Counter Register.
+  bit_size: 16
+  fields:
+  - name: posdper
+    description: Position difference period.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Posdperbfr:
+  description: Position Difference Period Buffer Register.
+  bit_size: 16
+  fields:
+  - name: posdperbfr
+    description: Position difference period buffer.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Posdperh:
+  description: Position Difference Period Hold Register.
+  bit_size: 16
+  fields:
+  - name: posdperh
+    description: Position difference period hold.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Rev:
+  description: Revolution Counter Register.
+  bit_size: 16
+  fields:
+  - name: rev
+    description: REV.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Revh:
+  description: Revolution Hold Register.
+  bit_size: 16
+  fields:
+  - name: revh
+    description: REVH.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Tst:
+  description: Test Register.
+  bit_size: 16
+  fields:
+  - name: test_count
+    description: TEST_COUNT.
+    bit_offset: 0
+    bit_size: 8
+  - name: test_period
+    description: TEST_PERIOD.
+    bit_offset: 8
+    bit_size: 5
+  - name: qdn
+    description: Quadrature Decoder Negative Signal.
+    bit_offset: 13
+    bit_size: 1
+  - name: tce
+    description: Test Counter Enable.
+    bit_offset: 14
+    bit_size: 1
+  - name: ten
+    description: Test Mode Enable.
+    bit_offset: 15
+    bit_size: 1
+fieldset/Ucomp0:
+  description: Upper Position Compare Register 0.
+  bit_size: 16
+  fields:
+  - name: ucomp0
+    description: UCOMP0.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Ucomp1:
+  description: Upper Position Compare 1.
+  bit_size: 16
+  fields:
+  - name: ucomp1
+    description: UCOMP1.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Ucomp2:
+  description: Upper Position Compare 2.
+  bit_size: 16
+  fields:
+  - name: ucomp2
+    description: UCOMP2.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Ucomp3:
+  description: Upper Position Compare 3.
+  bit_size: 16
+  fields:
+  - name: ucomp3
+    description: UCOMP3.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Uinit:
+  description: Upper Initialization Register.
+  bit_size: 16
+  fields:
+  - name: init
+    description: INIT.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Umod:
+  description: Upper Modulus Register.
+  bit_size: 16
+  fields:
+  - name: mod_
+    description: MOD.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Upos:
+  description: Upper Position Counter Register.
+  bit_size: 16
+  fields:
+  - name: pos
+    description: POS.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Uposh:
+  description: Upper Position Hold Register.
+  bit_size: 16
+  fields:
+  - name: posh
+    description: POSH.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Uposh1:
+  description: Upper Position Holder Register 1.
+  bit_size: 16
+  fields:
+  - name: uposh1
+    description: UPOSH1.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Uposh2:
+  description: Upper Position Holder Register 3.
+  bit_size: 16
+  fields:
+  - name: uposh2
+    description: UPOSH2.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Uposh3:
+  description: Upper Position Holder Register 3.
+  bit_size: 16
+  fields:
+  - name: uposh3
+    description: UPOSH3.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Uverid:
+  description: Upper VERID.
+  bit_size: 16
+  fields:
+  - name: uverid
+    description: UVERID.
+    bit_offset: 0
+    bit_size: 16
+fieldset/Wtr:
+  description: Watchdog Timeout Register.
+  bit_size: 16
+  fields:
+  - name: wdog
+    description: WDOG.
+    bit_offset: 0
+    bit_size: 16

@@ -7627,6 +7627,11 @@
       "address": "0x400A7000",
       "block": "mcxa/EQDC",
       "signals": [],
+      "gate": {
+        "enable": "mrcc_glb_cc0",
+        "reset": "mrcc_glb_rst0",
+        "bit": "qdc0"
+      },
       "dma_muxing": [
         {
           "signal": "BUFFER",
@@ -7640,6 +7645,11 @@
       "address": "0x400A8000",
       "block": "mcxa/EQDC",
       "signals": [],
+      "gate": {
+        "enable": "mrcc_glb_cc0",
+        "reset": "mrcc_glb_rst0",
+        "bit": "qdc1"
+      },
       "dma_muxing": [
         {
           "signal": "BUFFER",
@@ -9014,7 +9024,12 @@
             }
           ]
         }
-      ]
+      ],
+      "gate": {
+        "enable": "mrcc_glb_cc0",
+        "reset": "mrcc_glb_rst0",
+        "config": "UsbConfig"
+      }
     },
     {
       "name": "UTICK0",

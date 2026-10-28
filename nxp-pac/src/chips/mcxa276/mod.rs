@@ -243,6 +243,8 @@ pub const PORT1: port::Port = unsafe { port::Port::from_ptr(0x400BD000 as _) };
 pub const PORT2: port::Port = unsafe { port::Port::from_ptr(0x400BE000 as _) };
 pub const PORT3: port::Port = unsafe { port::Port::from_ptr(0x400BF000 as _) };
 pub const PORT4: port::Port = unsafe { port::Port::from_ptr(0x400C0000 as _) };
+pub const EQDC0: eqdc::Eqdc = unsafe { eqdc::Eqdc::from_ptr(0x400A7000 as _) };
+pub const EQDC1: eqdc::Eqdc = unsafe { eqdc::Eqdc::from_ptr(0x400A8000 as _) };
 pub const RTC0: rtc2xx::Rtc = unsafe { rtc2xx::Rtc::from_ptr(0x400EE000 as _) };
 pub const SCG0: scg::Scg = unsafe { scg::Scg::from_ptr(0x4008F000 as _) };
 pub const SGI0: sgi::Sgi = unsafe { sgi::Sgi::from_ptr(0x400EB000 as _) };
@@ -274,6 +276,8 @@ pub mod dac;
 pub mod dma;
 #[path = "../../meta_peripherals/mcxa/EDMA_TCD.rs"]
 pub mod edma_tcd;
+#[path = "../../meta_peripherals/mcxa/EQDC.rs"]
+pub mod eqdc;
 #[path = "../../meta_peripherals/mcxa/FLEXIO.rs"]
 pub mod flexio;
 #[path = "../../meta_peripherals/mcxa/FLEXPWM.rs"]

@@ -53,6 +53,7 @@ pub const META_PERIPHERALS: &[&str] = &[
     "mcxa/DAC",
     "mcxa/DMA",
     "mcxa/EDMA_TCD",
+    "mcxa/EQDC",
     "mcxa/FLEXIO",
     "mcxa/FLEXPWM",
     "mcxa/FLEXSPI",
