@@ -43,62 +43,62 @@
 # Source: MCXN947_cm33_core1.xml ADC1 sha256 0d77f3d23cad1d5eab631fd7f5ade4044d8aaca2d9d13cd11f3836d27fe089fb
 includes:
   - ADC-fields.yaml
-block/AdcAlpha:
+block/Adc:
   description: ADC.
   items:
   - name: verid
     description: Version ID Register.
     byte_offset: 0
     access: Read
-    fieldset: Verid2
+    fieldset: Verid
   - name: param
     description: Parameter Register.
     byte_offset: 4
     access: Read
-    fieldset: Param2
+    fieldset: Param
   - name: ctrl
     description: Control Register.
     byte_offset: 16
-    fieldset: Ctrl2
+    fieldset: Ctrl
   - name: stat
     description: Status Register.
     byte_offset: 20
-    fieldset: Stat2
+    fieldset: Stat
   - name: ie
     description: Interrupt Enable Register.
     byte_offset: 24
-    fieldset: Ie2
+    fieldset: Ie
   - name: de
     description: DMA Enable Register.
     byte_offset: 28
-    fieldset: De2
+    fieldset: De
   - name: cfg
     description: Configuration Register.
     byte_offset: 32
-    fieldset: Cfg3
+    fieldset: Cfg
   - name: pause
     description: Pause Register.
     byte_offset: 36
-    fieldset: Pause2
+    fieldset: Pause
   - name: swtrig
     description: Software Trigger Register.
     byte_offset: 52
-    fieldset: Swtrig2
+    fieldset: Swtrig
   - name: tstat
     description: Trigger Status Register.
     byte_offset: 56
-    fieldset: Tstat2
+    fieldset: Tstat
   - name: ofstrim
     description: Offset Trim Register.
     byte_offset: 64
-    fieldset: Ofstrim2
+    fieldset: Ofstrim
   - name: tctrl
     description: Trigger Control Register.
     array:
       len: 4
       stride: 4
     byte_offset: 160
-    fieldset: Tctrl2
+    fieldset: Tctrl
   - name: fctrl
     description: FIFO Control Register.
     array:
@@ -121,126 +121,20 @@ block/AdcAlpha:
       stride: 4
     byte_offset: 248
     fieldset: Gcr
-  - name: cmdl1
+  - name: cmdl
     description: Command Low Buffer Register.
+    array:
+      len: 15
+      stride: 8
     byte_offset: 256
-    fieldset: Cmdl3
-  - name: cmdh1
+    fieldset: Cmdl
+  - name: cmdh
     description: Command High Buffer Register.
+    array:
+      len: 15
+      stride: 8
     byte_offset: 260
-    fieldset: Cmdh1
-  - name: cmdl2
-    description: Command Low Buffer Register.
-    byte_offset: 264
-    fieldset: Cmdl3
-  - name: cmdh2
-    description: Command High Buffer Register.
-    byte_offset: 268
-    fieldset: Cmdh1
-  - name: cmdl3
-    description: Command Low Buffer Register.
-    byte_offset: 272
-    fieldset: Cmdl3
-  - name: cmdh3
-    description: Command High Buffer Register.
-    byte_offset: 276
-    fieldset: Cmdh1
-  - name: cmdl4
-    description: Command Low Buffer Register.
-    byte_offset: 280
-    fieldset: Cmdl3
-  - name: cmdh4
-    description: Command High Buffer Register.
-    byte_offset: 284
-    fieldset: Cmdh1
-  - name: cmdl5
-    description: Command Low Buffer Register.
-    byte_offset: 288
-    fieldset: Cmdl3
-  - name: cmdh5
-    description: Command High Buffer Register.
-    byte_offset: 292
-    fieldset: Cmdh1
-  - name: cmdl6
-    description: Command Low Buffer Register.
-    byte_offset: 296
-    fieldset: Cmdl3
-  - name: cmdh6
-    description: Command High Buffer Register.
-    byte_offset: 300
-    fieldset: Cmdh1
-  - name: cmdl7
-    description: Command Low Buffer Register.
-    byte_offset: 304
-    fieldset: Cmdl3
-  - name: cmdh7
-    description: Command High Buffer Register.
-    byte_offset: 308
-    fieldset: Cmdh1
-  - name: cmdl8
-    description: Command Low Buffer Register.
-    byte_offset: 312
-    fieldset: Cmdl3
-  - name: cmdh8
-    description: Command High Buffer Register.
-    byte_offset: 316
-    fieldset: Cmdh1
-  - name: cmdl9
-    description: Command Low Buffer Register.
-    byte_offset: 320
-    fieldset: Cmdl3
-  - name: cmdh9
-    description: Command High Buffer Register.
-    byte_offset: 324
-    fieldset: Cmdh1
-  - name: cmdl10
-    description: Command Low Buffer Register.
-    byte_offset: 328
-    fieldset: Cmdl3
-  - name: cmdh10
-    description: Command High Buffer Register.
-    byte_offset: 332
-    fieldset: Cmdh1
-  - name: cmdl11
-    description: Command Low Buffer Register.
-    byte_offset: 336
-    fieldset: Cmdl3
-  - name: cmdh11
-    description: Command High Buffer Register.
-    byte_offset: 340
-    fieldset: Cmdh1
-  - name: cmdl12
-    description: Command Low Buffer Register.
-    byte_offset: 344
-    fieldset: Cmdl3
-  - name: cmdh12
-    description: Command High Buffer Register.
-    byte_offset: 348
-    fieldset: Cmdh1
-  - name: cmdl13
-    description: Command Low Buffer Register.
-    byte_offset: 352
-    fieldset: Cmdl3
-  - name: cmdh13
-    description: Command High Buffer Register.
-    byte_offset: 356
-    fieldset: Cmdh1
-  - name: cmdl14
-    description: Command Low Buffer Register.
-    byte_offset: 360
-    fieldset: Cmdl3
-  - name: cmdh14
-    description: Command High Buffer Register.
-    byte_offset: 364
-    fieldset: Cmdh1
-  - name: cmdl15
-    description: Command Low Buffer Register.
-    byte_offset: 368
-    fieldset: Cmdl3
-  - name: cmdh15
-    description: Command High Buffer Register.
-    byte_offset: 372
-    fieldset: Cmdh1
+    fieldset: Cmdh
   - name: cv
     description: Compare Value Register.
     array:
@@ -262,7 +156,7 @@ block/AdcAlpha:
       len: 33
       stride: 4
     byte_offset: 1024
-    fieldset: CalGar2
+    fieldset: CalGar
   - name: cal_gbr
     description: Calibration General B-Side Registers.
     array:

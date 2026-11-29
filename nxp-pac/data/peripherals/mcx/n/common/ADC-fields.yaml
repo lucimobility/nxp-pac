@@ -3,7 +3,7 @@
 # Curated from N2/N5/N9 native imports; source hashes remain on block entries.
 includes:
   - ../../common/ADC-fields.yaml
-fieldset/CalGar2:
+fieldset/CalGar:
   description: Calibration General A-Side Registers.
   fields:
   - name: cal_gar_val
@@ -17,24 +17,24 @@ fieldset/CalGbr:
     description: Calibration General B Side Register Element.
     bit_offset: 0
     bit_size: 11
-fieldset/Cfg3:
+fieldset/Cfg:
   description: Configuration Register.
   fields:
   - name: tprictrl
     description: ADC Trigger Priority Control.
     bit_offset: 0
     bit_size: 2
-    enum: Tprictrl2
+    enum: Tprictrl
   - name: pwrsel
     description: Power Configuration Select.
     bit_offset: 4
     bit_size: 2
-    enum: Pwrsel2
+    enum: Pwrsel
   - name: refsel
     description: Voltage Reference Selection.
     bit_offset: 6
     bit_size: 2
-    enum: Refsel2
+    enum: Refsel
   - name: tres
     description: "Trigger Resume Enable.\n\nRaw bit values: false (0) = Disabled: Not automatically resumed or restarted.; true (1) = Enabled: Automatically resumed or restarted."
     bit_offset: 8
@@ -55,14 +55,14 @@ fieldset/Cfg3:
     description: "ADC Analog Pre-Enable.\n\nRaw bit values: false (0) = NotPreEnabled: ADC analog circuits are only enabled while conversions are active. Analog startup delays affect performance.; true (1) = PreEnabled: ADC analog circuits are pre-enabled and ready to execute conversions without startup delays, at the cost of higher DC current consumption. A single power-up delay (CFG[PUDLY]) is executed immediately once PWREN is set. No detected triggers begin ADC operation until the power-up delay time has passed. After this initial delay expires, the analog circuits remain pre-enabled, and no additional delays are executed."
     bit_offset: 28
     bit_size: 1
-fieldset/Cmdh1:
+fieldset/Cmdh:
   description: Command High Buffer Register.
   fields:
   - name: cmpen
     description: Compare Function Enable.
     bit_offset: 0
     bit_size: 2
-    enum: Cmpen2
+    enum: Cmpen
   - name: wait_trig
     description: "Wait for Trigger Assertion Before Execution.\n\nRaw bit values: false (0) = Disabled: Command executes automatically.; true (1) = Enabled: Active trigger must be asserted again before executing this command."
     bit_offset: 2
@@ -75,35 +75,34 @@ fieldset/Cmdh1:
     description: Sample Time Select.
     bit_offset: 8
     bit_size: 3
-    enum: Sts2
+    enum: Sts
   - name: avgs
     description: Hardware Average Select.
     bit_offset: 12
     bit_size: 4
-    enum: Avgs2
+    enum: CalAvgs
   - name: loop_
     description: Loop Count Select.
     bit_offset: 16
     bit_size: 4
-    enum: Loop2
+    enum: Loop
   - name: next
     description: Next Command Select.
     bit_offset: 24
     bit_size: 4
-    enum: Next2
-fieldset/Cmdl3:
+    enum: Next
+fieldset/Cmdl:
   description: Command Low Buffer Register.
   fields:
   - name: adch
     description: Input Channel Select.
     bit_offset: 0
     bit_size: 5
-    enum: Adch
   - name: ctype
     description: Conversion Type.
     bit_offset: 5
     bit_size: 2
-    enum: Ctype2
+    enum: Ctype
   - name: mode
     description: "Select Resolution of Conversions.\n\nRaw bit values: false (0) = Data12Bits: Standard resolution. Single-ended 12-bit conversion; differential 13-bit conversion with 2's complement output.; true (1) = Data16Bits: High resolution. Single-ended 16-bit conversion; differential 16-bit conversion with 2's complement output."
     bit_offset: 7
@@ -112,12 +111,12 @@ fieldset/Cmdl3:
     description: Alternate Channel B Input Channel Select.
     bit_offset: 16
     bit_size: 5
-    enum: AltbAdch2
+    enum: AltbAdch
   - name: altben
     description: "Alternate Channel B Select Enable.\n\nRaw bit values: false (0) = Disabled: ALTBEN_ADCH disabled. Channel-A and Channel-B inputs are selected based on ADCH settings.; true (1) = Enabled: ALTBEN_ADCH enabled. Channel-A inputs are selected by ADCH setting and Channel-B inputs are selected by ALTB_ADCH setting."
     bit_offset: 21
     bit_size: 1
-fieldset/Ctrl2:
+fieldset/Ctrl:
   description: Control Register.
   fields:
   - name: adcen
@@ -153,7 +152,7 @@ fieldset/Ctrl2:
     bit_offset: 16
     bit_size: 4
     enum: CalAvgs
-fieldset/De2:
+fieldset/De:
   description: DMA Enable Register.
   fields:
   - name: fwmde0
@@ -197,7 +196,7 @@ fieldset/Gcr:
     description: "Gain Calculation Ready.\n\nRaw bit values: false (0) = NotValid: Invalid.; true (1) = Valid: Valid."
     bit_offset: 24
     bit_size: 1
-fieldset/Ie2:
+fieldset/Ie:
   description: Interrupt Enable Register.
   fields:
   - name: fwmie0
@@ -224,8 +223,8 @@ fieldset/Ie2:
     description: Trigger Completion Interrupt Enable.
     bit_offset: 16
     bit_size: 4
-    enum: TcompIe2
-fieldset/Ofstrim2:
+    enum: TcompIe
+fieldset/Ofstrim:
   description: Offset Trim Register.
   fields:
   - name: ofstrim_a
@@ -236,7 +235,7 @@ fieldset/Ofstrim2:
     description: Trim for Offset.
     bit_offset: 16
     bit_size: 5
-fieldset/Param2:
+fieldset/Param:
   description: Parameter Register.
   fields:
   - name: trig_num
@@ -247,7 +246,7 @@ fieldset/Param2:
     description: Result FIFO Depth.
     bit_offset: 8
     bit_size: 8
-    enum: Fifosize2
+    enum: Fifosize
   - name: cv_num
     description: Compare Value Number.
     bit_offset: 16
@@ -256,7 +255,7 @@ fieldset/Param2:
     description: Command Buffer Number.
     bit_offset: 24
     bit_size: 8
-fieldset/Pause2:
+fieldset/Pause:
   description: Pause Register.
   fields:
   - name: pausedly
@@ -278,22 +277,22 @@ fieldset/Resfifo:
     description: Trigger Source.
     bit_offset: 16
     bit_size: 2
-    enum: Tsrc2
+    enum: Tsrc
   - name: loopcnt
     description: Loop Count Value.
     bit_offset: 20
     bit_size: 4
-    enum: Loopcnt2
+    enum: Loopcnt
   - name: cmdsrc
     description: Command Buffer Source.
     bit_offset: 24
     bit_size: 4
-    enum: Cmdsrc2
+    enum: Cmdsrc
   - name: valid
     description: "FIFO Entry is Valid.\n\nRaw bit values: false (0) = NotValid: FIFO is empty. Discard any read from RESFIFO.; true (1) = Valid: FIFO contains data. FIFO record read from RESFIFO is valid."
     bit_offset: 31
     bit_size: 1
-fieldset/Stat2:
+fieldset/Stat:
   description: Status Register.
   fields:
   - name: rdy0
@@ -337,8 +336,8 @@ fieldset/Stat2:
     description: Command Active.
     bit_offset: 24
     bit_size: 4
-    enum: Cmdact2
-fieldset/Swtrig2:
+    enum: Cmdact
+fieldset/Swtrig:
   description: Software Trigger Register.
   fields:
   - name: swt0
@@ -357,7 +356,7 @@ fieldset/Swtrig2:
     description: "Software Trigger 3.\n\nRaw bit values: false (0) = NoTrigger: No trigger 3 event generated.; true (1) = InitiateTrigger3: Trigger 3 event generated."
     bit_offset: 3
     bit_size: 1
-fieldset/Tctrl2:
+fieldset/Tctrl:
   description: Trigger Control Register.
   fields:
   - name: hten
@@ -376,7 +375,7 @@ fieldset/Tctrl2:
     description: Trigger Priority Setting.
     bit_offset: 8
     bit_size: 2
-    enum: Tpri2
+    enum: Tpri
   - name: rsync
     description: "Trigger Resync.\n\nRaw bit values: false (0) = Disable: Disable.; true (1) = Enable: Enable."
     bit_offset: 15
@@ -389,21 +388,21 @@ fieldset/Tctrl2:
     description: Trigger Command Select.
     bit_offset: 24
     bit_size: 4
-    enum: Tcmd2
-fieldset/Tstat2:
+    enum: Tcmd
+fieldset/Tstat:
   description: Trigger Status Register.
   fields:
   - name: texc_num
     description: Trigger Exception Number.
     bit_offset: 0
     bit_size: 4
-    enum: TexcNum2
+    enum: TexcNum
   - name: tcomp_flag
     description: Trigger Completion Flag.
     bit_offset: 16
     bit_size: 4
-    enum: TcompFlag2
-fieldset/Verid2:
+    enum: TcompFlag
+fieldset/Verid:
   description: Version ID Register.
   fields:
   - name: res
@@ -422,7 +421,7 @@ fieldset/Verid2:
     description: Channel Scale Width.
     bit_offset: 4
     bit_size: 3
-    enum: Csw2
+    enum: Csw
   - name: vr1rngi
     description: "Voltage Reference 1 Range Control Bit Implemented.\n\nRaw bit values: false (0) = Ref1FixedVoltageRange: Range control not required.; true (1) = Ref1SelectableVoltageRange: Range control required."
     bit_offset: 8
@@ -443,7 +442,7 @@ fieldset/Verid2:
     description: Number of FIFOs.
     bit_offset: 12
     bit_size: 3
-    enum: NumFifo2
+    enum: NumFifo
   - name: minor
     description: Minor Version Number.
     bit_offset: 16
@@ -452,76 +451,7 @@ fieldset/Verid2:
     description: Major Version Number.
     bit_offset: 24
     bit_size: 8
-enum/Adch:
-  bit_size: 5
-  variants:
-  - name: SelectCh0
-    description: CH0A or CH0B or CH0A/CH0B pair.
-    value: 0
-  - name: SelectCh1
-    description: CH1A or CH1B or CH1A/CH1B pair.
-    value: 1
-  - name: SelectCh2
-    description: CH2A or CH2B or CH2A/CH2B pair.
-    value: 2
-  - name: SelectCh3
-    description: CH3A or CH3B or CH3A/CH3B pair.
-    value: 3
-  - name: SelectCorrespondingChannel4
-    description: Select corresponding channel CHnA or CHnB or CHnA/CHnB pair.
-    value: 4
-  - name: SelectCorrespondingChannel5
-    description: Select corresponding channel CHnA or CHnB or CHnA/CHnB pair.
-    value: 5
-  - name: SelectCorrespondingChannel6
-    description: Select corresponding channel CHnA or CHnB or CHnA/CHnB pair.
-    value: 6
-  - name: SelectCorrespondingChannel7
-    description: Select corresponding channel CHnA or CHnB or CHnA/CHnB pair.
-    value: 7
-  - name: SelectCorrespondingChannel8
-    description: Select corresponding channel CHnA or CHnB or CHnA/CHnB pair.
-    value: 8
-  - name: SelectCorrespondingChannel9
-    description: Select corresponding channel CHnA or CHnB or CHnA/CHnB pair.
-    value: 9
-  - name: SelectCorrespondingChannel10
-    description: Select corresponding channel CHnA or CHnB or CHnA/CHnB pair.
-    value: 10
-  - name: SelectCorrespondingChannel11
-    description: Select corresponding channel CHnA or CHnB or CHnA/CHnB pair.
-    value: 11
-  - name: SelectCorrespondingChannel12
-    description: Select corresponding channel CHnA or CHnB or CHnA/CHnB pair.
-    value: 12
-  - name: SelectCorrespondingChannel13
-    description: Select corresponding channel CHnA or CHnB or CHnA/CHnB pair.
-    value: 13
-  - name: SelectCorrespondingChannel24
-    description: Select corresponding channel CHnA or CHnB or CHnA/CHnB pair.
-    value: 24
-  - name: SelectCorrespondingChannel25
-    description: Select corresponding channel CHnA or CHnB or CHnA/CHnB pair.
-    value: 25
-  - name: SelectCorrespondingChannel26
-    description: Select corresponding channel CHnA or CHnB or CHnA/CHnB pair.
-    value: 26
-  - name: SelectCorrespondingChannel27
-    description: Select corresponding channel CHnA or CHnB or CHnA/CHnB pair.
-    value: 27
-  - name: SelectCorrespondingChannel28
-    description: Select corresponding channel CHnA or CHnB or CHnA/CHnB pair.
-    value: 28
-  - name: SelectCorrespondingChannel29
-    description: Select corresponding channel CHnA or CHnB or CHnA/CHnB pair.
-    value: 29
-  - name: SelectCh30
-    description: CH30A or CH30B or CH30A/CH30B pair.
-    value: 30
-  - name: SelectCh31
-    description: CH31A or CH31B or CH31A/CH31B pair.
-    value: 31
-enum/AltbAdch2:
+enum/AltbAdch:
   bit_size: 5
   variants:
   - name: SelectCh0b
@@ -590,43 +520,7 @@ enum/AltbAdch2:
   - name: SelectCh31b
     description: Select CH31B.
     value: 31
-enum/Avgs2:
-  bit_size: 4
-  variants:
-  - name: NoAverage
-    description: Single conversion.
-    value: 0
-  - name: Average2
-    description: '2.'
-    value: 1
-  - name: Average4
-    description: '4.'
-    value: 2
-  - name: Average8
-    description: '8.'
-    value: 3
-  - name: Average16
-    description: '16.'
-    value: 4
-  - name: Average32
-    description: '32.'
-    value: 5
-  - name: Average64
-    description: '64.'
-    value: 6
-  - name: Average128
-    description: '128.'
-    value: 7
-  - name: Average256
-    description: '256.'
-    value: 8
-  - name: Average512
-    description: '512.'
-    value: 9
-  - name: Average1024
-    description: '1024.'
-    value: 10
-enum/Cmdact2:
+enum/Cmdact:
   bit_size: 4
   variants:
   - name: NoCommandActive
@@ -677,7 +571,7 @@ enum/Cmdact2:
   - name: CommandX15
     description: Associated command number currently being executed.
     value: 15
-enum/Cmdsrc2:
+enum/Cmdsrc:
   bit_size: 4
   variants:
   - name: NotValid
@@ -728,7 +622,7 @@ enum/Cmdsrc2:
   - name: Cmd15
     description: CMD15.
     value: 15
-enum/Cmpen2:
+enum/Cmpen:
   bit_size: 2
   variants:
   - name: DisabledAlwaysStoreResult
@@ -740,7 +634,7 @@ enum/Cmpen2:
   - name: CompareResultKeepConvertingUntilTrueStoreIfTrue
     description: Enabled. Repeat channel acquisition (sample, convert, and compare) until true.
     value: 3
-enum/Csw2:
+enum/Csw:
   bit_size: 3
   variants:
   - name: CscaleNotSupported
@@ -752,7 +646,7 @@ enum/Csw2:
   - name: BitWidth6
     description: Supported with six-bit CSCALE control field.
     value: 6
-enum/Ctype2:
+enum/Ctype:
   bit_size: 2
   variants:
   - name: SingleEndedASideChannel
@@ -767,7 +661,7 @@ enum/Ctype2:
   - name: DualAAndB
     description: Dual-Single-Ended mode. Both A-side and B-side channels are converted independently.
     value: 3
-enum/Fifosize2:
+enum/Fifosize:
   bit_size: 8
   variants:
   - name: Entries2
@@ -788,7 +682,7 @@ enum/Fifosize2:
   - name: Entries64
     description: '64.'
     value: 64
-enum/Loop2:
+enum/Loop:
   bit_size: 4
   variants:
   - name: CmdExec1x
@@ -839,7 +733,7 @@ enum/Loop2:
   - name: CmdExec15x
     description: Loop 15 times. Command executes 16 times.
     value: 15
-enum/Loopcnt2:
+enum/Loopcnt:
   bit_size: 4
   variants:
   - name: Result1
@@ -890,7 +784,7 @@ enum/Loopcnt2:
   - name: Result16
     description: Result is from 16th conversion in command.
     value: 15
-enum/Next2:
+enum/Next:
   bit_size: 4
   variants:
   - name: NoNextCmdTerminateOnFinish
@@ -941,7 +835,7 @@ enum/Next2:
   - name: DoCmd15Next
     description: CMD15.
     value: 15
-enum/NumFifo2:
+enum/NumFifo:
   bit_size: 3
   variants:
   - name: NoFifoImplemented
@@ -959,7 +853,7 @@ enum/NumFifo2:
   - name: Cnt4
     description: Four.
     value: 4
-enum/Pwrsel2:
+enum/Pwrsel:
   bit_size: 2
   variants:
   - name: Lowest
@@ -968,7 +862,7 @@ enum/Pwrsel2:
   - name: Highest
     description: High power.
     value: 2
-enum/Refsel2:
+enum/Refsel:
   bit_size: 2
   variants:
   - name: Option1
@@ -980,7 +874,7 @@ enum/Refsel2:
   - name: Option3
     description: Option 3.
     value: 2
-enum/Sts2:
+enum/Sts:
   bit_size: 3
   variants:
   - name: Sample3p5
@@ -1007,7 +901,7 @@ enum/Sts2:
   - name: Sample131p5
     description: 131.5 ADCK cycles.
     value: 7
-enum/Tcmd2:
+enum/Tcmd:
   bit_size: 4
   variants:
   - name: NotValid
@@ -1058,7 +952,7 @@ enum/Tcmd2:
   - name: ExecuteCmd15
     description: CMD15.
     value: 15
-enum/TcompFlag2:
+enum/TcompFlag:
   bit_size: 4
   variants:
   - name: NoTrigger
@@ -1109,7 +1003,7 @@ enum/TcompFlag2:
   - name: AllBitsSetIndicateAllTriggersCompleted
     description: Every trigger sequence has been completed and every trigger has enabled completion interrupts.
     value: 15
-enum/TcompIe2:
+enum/TcompIe:
   bit_size: 4
   variants:
   - name: Disabled
@@ -1160,7 +1054,7 @@ enum/TcompIe2:
   - name: AllTriggerCompletesEnabled
     description: All enabled.
     value: 15
-enum/TexcNum2:
+enum/TexcNum:
   bit_size: 4
   variants:
   - name: NoExceptions
@@ -1211,7 +1105,7 @@ enum/TexcNum2:
   - name: AllBitsSetIndicateAllTriggersInterrupted
     description: Every trigger sequence has been interrupted by a high-priority exception.
     value: 15
-enum/Tpri2:
+enum/Tpri:
   bit_size: 2
   variants:
   - name: HighestPriority
@@ -1226,7 +1120,7 @@ enum/Tpri2:
   - name: LowestPriority
     description: Lowest priority, Level 4.
     value: 3
-enum/Tprictrl2:
+enum/Tprictrl:
   bit_size: 2
   variants:
   - name: AbortCurrentOnPriority
@@ -1238,7 +1132,7 @@ enum/Tprictrl2:
   - name: FinishSequenceOnPriority
     description: Current command is completed (averaging, looping, compare) before servicing the higher-priority trigger.
     value: 2
-enum/Tsrc2:
+enum/Tsrc:
   bit_size: 2
   variants:
   - name: Trigger0

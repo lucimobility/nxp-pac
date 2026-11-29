@@ -11576,7 +11576,7 @@
     },
     {
       "name": "ADC0",
-      "block": "mcx/n/n2/ADC::AdcAlpha",
+      "block": "mcx/n/n2/ADC::Adc",
       "address": "0x4010D000",
       "signals": [],
       "gate": {
@@ -12053,7 +12053,7 @@
     },
     {
       "name": "ADC1",
-      "block": "mcx/n/n2/ADC::AdcAlpha",
+      "block": "mcx/n/n2/ADC::Adc",
       "address": "0x4010E000",
       "signals": [],
       "gate": {
