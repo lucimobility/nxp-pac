@@ -9272,7 +9272,7 @@
     },
     {
       "name": "FLEXSPI0",
-      "block": "mcx/n/n2/FLEXSPI::FlexspiAlpha",
+      "block": "mcx/n/n2/FLEXSPI::Flexspi",
       "address": "0x400C8000",
       "signals": [
         {

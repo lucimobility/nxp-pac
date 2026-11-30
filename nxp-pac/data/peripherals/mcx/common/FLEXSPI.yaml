@@ -1,185 +1,204 @@
-# NXP mcux-soc-svd 7c1f00bdd6263f0b93466f5e73e5fc55a744b879; native chiptool import.
-# Source instance geometry is retained in explicit block variants; see private source bindings.
-# Unannotated fieldsets construct zero in software, not a claimed hardware reset.
-# Command/W1C/SET/CLR/TOG construction defaults are zero masks; no RMW semantics are implied.
-# Source: MCXN526_cm33_core0.xml FLEXSPI0 sha256 ccb0c8ecf3573e24bb8c15a32bdec8a6f63b8870ced5bb7b9b629177f5f990f3
-# Source: MCXN526_cm33_core1.xml FLEXSPI0 sha256 caf054982956506a2f2e6896e0b1e0eb1c3035684fd3093778a21bda218bfa09
-# Source: MCXN527_cm33_core0.xml FLEXSPI0 sha256 5547fbb406e6e825ebc2f983518a5893814d62c3a6e2c5ad6075c49d939c8e17
-# Source: MCXN527_cm33_core1.xml FLEXSPI0 sha256 daac6c4d6fdbbdc87d7557ed9e567801921eca1e8107fc3f9f38173be3c936e0
-# Source: MCXN536_cm33_core0.xml FLEXSPI0 sha256 f9533e58d74eab222fc38608bd1d8dc45087e87b80a93f8b693e6cf2eb25cba4
-# Source: MCXN536_cm33_core1.xml FLEXSPI0 sha256 c089aecac3d73a7d8fc4a8c0cccf77ea8446b22a2ea99f4f2f01a4e0ca3a2fdd
-# Source: MCXN537_cm33_core0.xml FLEXSPI0 sha256 e72dbd80d33e6f53f05f11156fc20f6d53cf9848bc74fed80b5c34157455b11a
-# Source: MCXN537_cm33_core1.xml FLEXSPI0 sha256 4d5f7d121166c4d720a9da81b90be1b2f93be5e71fd25b9dd74b8715ebe30dce
-# Source: MCXN546_cm33_core0.xml FLEXSPI0 sha256 54e1fc060f9ccc17299bdb2da84159e699e87456276f2e695d440a6eb4aa9aad
-# Source: MCXN546_cm33_core1.xml FLEXSPI0 sha256 ddb7e932730a51c75f544efd6564ad6dbce5b3eca0a7befb7ab5b74a9951b937
-# Source: MCXN547_cm33_core0.xml FLEXSPI0 sha256 a276aee072bebd57c18929fe9a74408366fdbb42b918e06be5a3783a4aae4db7
-# Source: MCXN547_cm33_core1.xml FLEXSPI0 sha256 4a265743bdd2130cdd37ef12b9fd1d538cce9a2eac1c9149db291b7638e61423
-block/FlexspiAlpha:
-  description: FlexSPI.
+# MCXAP172M240F70RM Rev. 1 and MCXNP184M150F70RM Rev. 7 FlexSPI chapters.
+# MCX A5 and MCX N share this FlexSPI. FLSHCR0 is the four flash size
+# registers (A1, A2, B1, B2). MCX N lacks the registers and fields marked
+# only_in '^MCXA' (absent from its reference manual or SVD), and has wider
+# AHBCR[AFLASHBASE] (31:29) and AHBRXBUFnCR0[MSTRID] (20:16). MCX N's IPED
+# registers are not modelled.
+block/Flexspi:
+  description: Flexible Serial Peripheral Interface.
   items:
   - name: mcr0
     description: Module Control 0.
     byte_offset: 0
-    fieldset: FlexspiAlphaFieldsetOscarCharlie
+    fieldset: Mcr0
   - name: mcr1
     description: Module Control 1.
     byte_offset: 4
-    fieldset: FlexspiAlphaFieldsetPapaCharlie
+    fieldset: Mcr1
   - name: mcr2
     description: Module Control 2.
     byte_offset: 8
-    fieldset: FlexspiAlphaFieldsetQuebecCharlie
+    fieldset: Mcr2
   - name: ahbcr
     description: AHB Bus Control.
     byte_offset: 12
-    fieldset: FlexspiAlphaFieldsetIndia
+    fieldset: Ahbcr
   - name: inten
     description: Interrupt Enable.
     byte_offset: 16
-    fieldset: FlexspiAlphaFieldsetEchoAlpha
+    fieldset: Inten
   - name: intr
     description: Interrupt.
     byte_offset: 20
-    fieldset: FlexspiAlphaFieldsetFoxtrotAlpha
+    fieldset: Intr
   - name: lutkey
     description: LUT Key.
     byte_offset: 24
-    fieldset: FlexspiAlphaFieldsetNovemberCharlie
+    fieldset: Lutkey
   - name: lutcr
     description: LUT Control.
     byte_offset: 28
-    fieldset: FlexspiAlphaFieldsetMikeCharlie
+    fieldset: Lutcr
   - name: ahbrxbuf0cr0
     description: AHB Receive Buffer 0 Control 0.
     byte_offset: 32
-    fieldset: Ahbrxbuf0cr
+    fieldset: Ahbrxbuf0cr0
   - name: ahbrxbuf1cr0
     description: AHB Receive Buffer 1 Control 0.
     byte_offset: 36
-    fieldset: Ahbrxbuf0cr
+    fieldset: Ahbrxbuf0cr0
   - name: ahbrxbuf2cr0
     description: AHB Receive Buffer 2 Control 0.
     byte_offset: 40
-    fieldset: Ahbrxbuf0cr
+    fieldset: Ahbrxbuf0cr0
   - name: ahbrxbuf3cr0
     description: AHB Receive Buffer 3 Control 0.
     byte_offset: 44
-    fieldset: Ahbrxbuf0cr
+    fieldset: Ahbrxbuf0cr0
   - name: ahbrxbuf4cr0
     description: AHB Receive Buffer 4 Control 0.
     byte_offset: 48
-    fieldset: Ahbrxbuf0cr
+    fieldset: Ahbrxbuf0cr0
   - name: ahbrxbuf5cr0
     description: AHB Receive Buffer 5 Control 0.
     byte_offset: 52
-    fieldset: Ahbrxbuf0cr
+    fieldset: Ahbrxbuf0cr0
   - name: ahbrxbuf6cr0
     description: AHB Receive Buffer 6 Control 0.
     byte_offset: 56
-    fieldset: Ahbrxbuf0cr
+    fieldset: Ahbrxbuf0cr0
   - name: ahbrxbuf7cr0
     description: AHB Receive Buffer 7 Control 0.
     byte_offset: 60
-    fieldset: Ahbrxbuf0cr
-  - name: flsha1cr0
+    fieldset: Ahbrxbuf0cr0
+  - name: ahbrxbufcr1
+    only_in: '^MCXA'
+    description: AHB Receive Buffer n Control 1.
+    array:
+      len: 8
+      stride: 4
+    byte_offset: 64
+    access: Read
+  - name: flshcr0
     description: Flash Control 0.
+    array:
+      len: 4
+      stride: 4
     byte_offset: 96
-    fieldset: Flsha1cr
-  - name: flsha2cr0
-    description: Flash Control 0.
-    byte_offset: 100
-    fieldset: Flsha1cr
-  - name: flshb1cr0
-    description: Flash Control 0.
-    byte_offset: 104
-    fieldset: Flsha1cr
-  - name: flshb2cr0
-    description: Flash Control 0.
-    byte_offset: 108
-    fieldset: Flsha1cr
+    fieldset: Flshcr0
   - name: flshcr1
     description: Flash Control 1.
     array:
       len: 4
       stride: 4
     byte_offset: 112
-    fieldset: FlexspiAlphaFieldsetYankee
+    fieldset: Flshcr1
   - name: flshcr2
     description: Flash Control 2.
     array:
       len: 4
       stride: 4
     byte_offset: 128
-    fieldset: FlexspiAlphaFieldsetZulu
+    fieldset: Flshcr2
+  - name: flshcr3
+    only_in: '^MCXA'
+    description: Flash Control 3.
+    byte_offset: 144
+    fieldset: Flshcr3
   - name: flshcr4
     description: Flash Control 4.
     byte_offset: 148
-    fieldset: FlexspiAlphaFieldsetAlphaAlpha
+    fieldset: Flshcr4
+  - name: flshcr5
+    only_in: '^MCXA'
+    description: Flash Control 5.
+    byte_offset: 152
+    access: Read
+  - name: flshcr6
+    only_in: '^MCXA'
+    description: Flash Control 6.
+    byte_offset: 156
+    access: Read
   - name: ipcr0
     description: IP Control 0.
     byte_offset: 160
-    fieldset: FlexspiAlphaFieldsetHotelAlpha
+    fieldset: Ipcr0
   - name: ipcr1
     description: IP Control 1.
     byte_offset: 164
-    fieldset: FlexspiAlphaFieldsetIndiaAlpha
+    fieldset: Ipcr1
   - name: ipcr2
     description: IP Control 2.
     byte_offset: 168
-    fieldset: FlexspiAlphaFieldsetJulietAlpha
+    fieldset: Ipcr2
+  - name: ipcr3
+    only_in: '^MCXA'
+    description: IP Control 3.
+    byte_offset: 172
+    access: Read
   - name: ipcmd
     description: IP Command.
     byte_offset: 176
-    fieldset: FlexspiAlphaFieldsetGolfAlpha
+    fieldset: Ipcmd
   - name: dlpr
     description: Data Learning Pattern.
     byte_offset: 180
-    fieldset: FlexspiAlphaFieldsetTango
+    fieldset: Dlpr
   - name: iprxfcr
     description: IP Receive FIFO Control.
     byte_offset: 184
-    fieldset: FlexspiAlphaFieldsetDeltaCharlie
+    fieldset: Iprxfcr
   - name: iptxfcr
     description: IP Transmit FIFO Control.
     byte_offset: 188
-    fieldset: FlexspiAlphaFieldsetJulietCharlie
+    fieldset: Iptxfcr
   - name: dllcr
     description: DLL Control 0.
     array:
       len: 2
       stride: 4
     byte_offset: 192
-    fieldset: FlexspiAlphaFieldsetSierra
+    fieldset: Dllcr
+  - name: misccr2
+    only_in: '^MCXA'
+    description: Misc Control 2.
+    byte_offset: 200
+    fieldset: Misccr2
+  - name: misccr3
+    only_in: '^MCXA'
+    description: Misc Control 3.
+    byte_offset: 204
+    fieldset: Misccr3
   - name: sts0
     description: Status 0.
     byte_offset: 224
     access: Read
-    fieldset: FlexspiAlphaFieldsetSierraCharlie
+    fieldset: Sts0
   - name: sts1
     description: Status 1.
     byte_offset: 228
     access: Read
-    fieldset: FlexspiAlphaFieldsetTangoCharlie
+    fieldset: Sts1
   - name: sts2
     description: Status 2.
     byte_offset: 232
     access: Read
-    fieldset: FlexspiAlphaFieldsetUniformCharlie
+    fieldset: Sts2
   - name: ahbspndsts
     description: AHB Suspend Status.
     byte_offset: 236
     access: Read
-    fieldset: FlexspiAlphaFieldsetRomeo
+    fieldset: Ahbspndsts
   - name: iprxfsts
     description: IP Receive FIFO Status.
     byte_offset: 240
     access: Read
-    fieldset: FlexspiAlphaFieldsetEchoCharlie
+    fieldset: Iprxfsts
   - name: iptxfsts
     description: IP Transmit FIFO Status.
     byte_offset: 244
     access: Read
-    fieldset: FlexspiAlphaFieldsetKiloCharlie
+    fieldset: Iptxfsts
   - name: rfdr
     description: IP Receive FIFO Data x.
     array:
@@ -187,7 +206,7 @@ block/FlexspiAlpha:
       stride: 4
     byte_offset: 256
     access: Read
-    fieldset: FlexspiAlphaFieldsetRomeoCharlie
+    fieldset: Rfdr
   - name: tfdr
     description: IP TX FIFO Data x.
     array:
@@ -195,269 +214,213 @@ block/FlexspiAlpha:
       stride: 4
     byte_offset: 384
     access: Write
-    fieldset: FlexspiAlphaFieldsetVictorCharlie
+    fieldset: Tfdr
   - name: lut
     description: Lookup Table x.
     array:
       len: 64
       stride: 4
     byte_offset: 512
-    fieldset: FlexspiAlphaFieldsetLimaCharlie
+    fieldset: Lut
   - name: haddrstart
     description: HADDR REMAP Start Address.
     byte_offset: 1056
-    fieldset: FlexspiAlphaFieldsetDeltaAlpha
+    fieldset: Haddrstart
   - name: haddrend
     description: HADDR REMAP END ADDR.
     byte_offset: 1060
-    fieldset: FlexspiAlphaFieldsetBravoAlpha
+    fieldset: Haddrend
   - name: haddroffset
     description: HADDR Remap Offset.
     byte_offset: 1064
-    fieldset: FlexspiAlphaFieldsetCharlieAlpha
+    fieldset: Haddroffset
   - name: ipedctrl
     description: IPED Function Control.
     byte_offset: 1068
-    fieldset: FlexspiAlphaFieldsetKiloAlpha
+    fieldset: Ipedctrl
   - name: ipsnszstart0
     description: IPS Nonsecure Region 0 Start Address.
     byte_offset: 1072
-    fieldset: Ipsnszstart
+    fieldset: Ipsnszstart0
   - name: ipsnszend0
     description: IPS Nonsecure Region 0 End Address.
     byte_offset: 1076
-    fieldset: Ipsnszend
+    fieldset: Ipsnszend0
   - name: ipsnszstart1
     description: IPS Nonsecure Region 1 Start Address.
     byte_offset: 1080
-    fieldset: Ipsnszstart
+    fieldset: Ipsnszstart0
   - name: ipsnszend1
     description: IPS Nonsecure Region 1 End Address.
     byte_offset: 1084
-    fieldset: Ipsnszend
+    fieldset: Ipsnszend0
   - name: ahbbufregionstart0
     description: Receive Buffer Start Address of Region 0.
     byte_offset: 1088
-    fieldset: Ahbbufregionstart
+    fieldset: Ahbbufregionstart0
   - name: ahbbufregionend0
     description: Receive Buffer Region 0 End Address.
     byte_offset: 1092
-    fieldset: Ahbbufregionend
+    fieldset: Ahbbufregionend0
   - name: ahbbufregionstart1
     description: Receive Buffer Start Address of Region 1.
     byte_offset: 1096
-    fieldset: Ahbbufregionstart
+    fieldset: Ahbbufregionstart0
   - name: ahbbufregionend1
     description: Receive Buffer Region 1 End Address.
     byte_offset: 1100
-    fieldset: Ahbbufregionend
+    fieldset: Ahbbufregionend0
   - name: ahbbufregionstart2
     description: Receive Buffer Start Address of Region 2.
     byte_offset: 1104
-    fieldset: Ahbbufregionstart
+    fieldset: Ahbbufregionstart0
   - name: ahbbufregionend2
     description: Receive Buffer Region 2 End Address.
     byte_offset: 1108
-    fieldset: Ahbbufregionend
+    fieldset: Ahbbufregionend0
   - name: ahbbufregionstart3
     description: Receive Buffer Start Address of Region 3.
     byte_offset: 1112
-    fieldset: Ahbbufregionstart
+    fieldset: Ahbbufregionstart0
   - name: ahbbufregionend3
     description: Receive Buffer Region 3 End Address.
     byte_offset: 1116
-    fieldset: Ahbbufregionend
+    fieldset: Ahbbufregionend0
   - name: ipedctxctrl0
     description: IPED context control 0.
     byte_offset: 1280
-    fieldset: FlexspiAlphaFieldsetBravoCharlie
+    fieldset: Ipedctxctrl0
   - name: ipedctxctrl1
     description: IPED context control 1.
     byte_offset: 1284
-    fieldset: FlexspiAlphaFieldsetCharlieCharlie
+    fieldset: Ipedctxctrl1
   - name: ipedctx0iv0
     description: IPED Context0 IV0.
     byte_offset: 1312
-    fieldset: FlexspiAlphaFieldsetOscarAlpha
+    fieldset: Ipedctx0iv0
   - name: ipedctx0iv1
     description: IPED Context0 IV1.
     byte_offset: 1316
-    fieldset: FlexspiAlphaFieldsetPapaAlpha
+    fieldset: Ipedctx0iv1
   - name: ipedctx0start
     description: Start Address of Region.
     byte_offset: 1320
-    fieldset: Ipedctx0start2
+    fieldset: Ipedctx0start
   - name: ipedctx0end
     description: End Address of Region.
     byte_offset: 1324
-    fieldset: Ipedctx0end2
-  - name: ipedctx0aad0
-    description: IPED Context0 Additional Authenticated Data0.
-    byte_offset: 1328
-    fieldset: FlexspiAlphaFieldsetLimaAlpha
-  - name: ipedctx0aad1
-    description: IPED Context0 Additional Authenticated Data1.
-    byte_offset: 1332
-    fieldset: FlexspiAlphaFieldsetMikeAlpha
+    fieldset: Ipedctx0end
   - name: ipedctx1iv0
     description: IPED Context1 IV0.
     byte_offset: 1344
-    fieldset: FlexspiAlphaFieldsetUniformAlpha
+    fieldset: Ipedctx1iv0
   - name: ipedctx1iv1
     description: IPED Context1 IV1.
     byte_offset: 1348
-    fieldset: FlexspiAlphaFieldsetVictorAlpha
+    fieldset: Ipedctx1iv1
   - name: ipedctx1start
     description: Start Address of Region.
     byte_offset: 1352
-    fieldset: Ipedctx0start2
+    fieldset: Ipedctx0start
   - name: ipedctx1end
     description: End Address of Region.
     byte_offset: 1356
-    fieldset: Ipedctx0end2
-  - name: ipedctx1aad0
-    description: IPED Context1 Additional Authenticated Data0.
-    byte_offset: 1360
-    fieldset: FlexspiAlphaFieldsetRomeoAlpha
-  - name: ipedctx1aad1
-    description: IPED Context1 Additional Authenticated Data1.
-    byte_offset: 1364
-    fieldset: FlexspiAlphaFieldsetSierraAlpha
+    fieldset: Ipedctx0end
   - name: ipedctx2iv0
     description: IPED Context2 IV0.
     byte_offset: 1376
-    fieldset: FlexspiAlphaFieldsetAlphaBravo
+    fieldset: Ipedctx2iv0
   - name: ipedctx2iv1
     description: IPED Context2 IV1.
     byte_offset: 1380
-    fieldset: FlexspiAlphaFieldsetBravoBravo
+    fieldset: Ipedctx2iv1
   - name: ipedctx2start
     description: Start Address of Region.
     byte_offset: 1384
-    fieldset: Ipedctx0start2
+    fieldset: Ipedctx0start
   - name: ipedctx2end
     description: End Address of Region.
     byte_offset: 1388
-    fieldset: Ipedctx0end2
-  - name: ipedctx2aad0
-    description: IPED Context2 Additional Authenticated Data0.
-    byte_offset: 1392
-    fieldset: FlexspiAlphaFieldsetXrayAlpha
-  - name: ipedctx2aad1
-    description: IPED Context2 Additional Authenticated Data1.
-    byte_offset: 1396
-    fieldset: FlexspiAlphaFieldsetYankeeAlpha
+    fieldset: Ipedctx0end
   - name: ipedctx3iv0
     description: IPED Context3 IV0.
     byte_offset: 1408
-    fieldset: FlexspiAlphaFieldsetGolfBravo
+    fieldset: Ipedctx3iv0
   - name: ipedctx3iv1
     description: IPED Context3 IV1.
     byte_offset: 1412
-    fieldset: FlexspiAlphaFieldsetHotelBravo
+    fieldset: Ipedctx3iv1
   - name: ipedctx3start
     description: Start Address of Region.
     byte_offset: 1416
-    fieldset: Ipedctx0start2
+    fieldset: Ipedctx0start
   - name: ipedctx3end
     description: End Address of Region.
     byte_offset: 1420
-    fieldset: Ipedctx0end2
-  - name: ipedctx3aad0
-    description: IPED Context3 Additional Authenticated Data0.
-    byte_offset: 1424
-    fieldset: FlexspiAlphaFieldsetDeltaBravo
-  - name: ipedctx3aad1
-    description: IPED Context3 Additional Authenticated Data1.
-    byte_offset: 1428
-    fieldset: FlexspiAlphaFieldsetEchoBravo
+    fieldset: Ipedctx0end
   - name: ipedctx4iv0
     description: IPED Context4 IV0.
     byte_offset: 1440
-    fieldset: FlexspiAlphaFieldsetMikeBravo
+    fieldset: Ipedctx4iv0
   - name: ipedctx4iv1
     description: IPED Context4 IV1.
     byte_offset: 1444
-    fieldset: FlexspiAlphaFieldsetNovemberBravo
+    fieldset: Ipedctx4iv1
   - name: ipedctx4start
     description: Start Address of Region.
     byte_offset: 1448
-    fieldset: Ipedctx0start2
+    fieldset: Ipedctx0start
   - name: ipedctx4end
     description: End Address of Region.
     byte_offset: 1452
-    fieldset: Ipedctx0end2
-  - name: ipedctx4aad0
-    description: IPED Context4 Additional Authenticated Data0.
-    byte_offset: 1456
-    fieldset: FlexspiAlphaFieldsetJulietBravo
-  - name: ipedctx4aad1
-    description: IPED Context4 Additional Authenticated Data1.
-    byte_offset: 1460
-    fieldset: FlexspiAlphaFieldsetKiloBravo
+    fieldset: Ipedctx0end
   - name: ipedctx5iv0
     description: IPED Context5 IV0.
     byte_offset: 1472
-    fieldset: FlexspiAlphaFieldsetSierraBravo
+    fieldset: Ipedctx5iv0
   - name: ipedctx5iv1
     description: IPED Context5 IV1.
     byte_offset: 1476
-    fieldset: FlexspiAlphaFieldsetTangoBravo
+    fieldset: Ipedctx5iv1
   - name: ipedctx5start
     description: Start Address of Region.
     byte_offset: 1480
-    fieldset: Ipedctx0start2
+    fieldset: Ipedctx0start
   - name: ipedctx5end
     description: End Address of Region.
     byte_offset: 1484
-    fieldset: Ipedctx0end2
-  - name: ipedctx5aad0
-    description: IPED Context5 Additional Authenticated Data0.
-    byte_offset: 1488
-    fieldset: FlexspiAlphaFieldsetPapaBravo
-  - name: ipedctx5aad1
-    description: IPED Context5 Additional Authenticated Data1.
-    byte_offset: 1492
-    fieldset: FlexspiAlphaFieldsetQuebecBravo
+    fieldset: Ipedctx0end
   - name: ipedctx6iv0
     description: IPED Context6 IV0.
     byte_offset: 1504
-    fieldset: FlexspiAlphaFieldsetYankeeBravo
+    fieldset: Ipedctx6iv0
   - name: ipedctx6iv1
     description: IPED Context6 IV1.
     byte_offset: 1508
-    fieldset: FlexspiAlphaFieldsetZuluBravo
+    fieldset: Ipedctx6iv1
   - name: ipedctx6start
     description: Start Address of Region.
     byte_offset: 1512
-    fieldset: Ipedctx0start2
+    fieldset: Ipedctx0start
   - name: ipedctx6end
     description: End Address of Region.
     byte_offset: 1516
-    fieldset: Ipedctx0end2
-  - name: ipedctx6aad0
-    description: IPED Context6 Additional Authenticated Data0.
-    byte_offset: 1520
-    fieldset: FlexspiAlphaFieldsetVictorBravo
-  - name: ipedctx6aad1
-    description: IPED Context6 Additional Authenticated Data1.
-    byte_offset: 1524
-    fieldset: FlexspiAlphaFieldsetWhiskeyBravo
-fieldset/Ahbbufregionend:
+    fieldset: Ipedctx0end
+fieldset/Ahbbufregionend0:
   description: Receive Buffer Region 0 End Address.
   fields:
   - name: end_address
     description: End Address of Prefetch Sub-Buffer Region.
     bit_offset: 12
     bit_size: 20
-fieldset/Ahbbufregionstart:
+fieldset/Ahbbufregionstart0:
   description: Receive Buffer Start Address of Region 0.
   fields:
   - name: start_address
     description: Start Address of Prefetch Sub-Buffer Region.
     bit_offset: 12
     bit_size: 20
-fieldset/FlexspiAlphaFieldsetIndia:
+fieldset/Ahbcr:
   description: AHB Bus Control.
   fields:
   - name: aparen
@@ -477,7 +440,7 @@ fieldset/FlexspiAlphaFieldsetIndia:
     bit_offset: 3
     bit_size: 1
   - name: bufferableen
-    description: "Bufferable Write Access Enable.\n\nRaw bit values: false (0) = Val0: Disabled. For all AHB write accesses (bufferable or nonbufferable), FlexSPI returns AHB Bus Ready after transmitting all data and finishing command.; true (1) = Val1: Enabled. For AHB bufferable write access, FlexSPI returns AHB Bus Ready when the arbitrator grants the AHB command. FlexSPI does not wait for the AHB command to finish."
+    description: "Bufferable Write Access Enable.\n\nRaw bit values: false (0) = Val0: Disabled. For all AHB write accesses (bufferable or nonbufferable hprot[2]=0x1 or 0x0), FlexSPI returns AHB Bus Ready after transmitting all data and finishing command.; true (1) = Val1: Enabled. For AHB bufferable write access, FlexSPI returns AHB Bus Ready when the arbitrator grants the AHB command. FlexSPI does not wait for the AHB command to finish."
     bit_offset: 4
     bit_size: 1
   - name: prefetchen
@@ -489,7 +452,7 @@ fieldset/FlexspiAlphaFieldsetIndia:
     bit_offset: 6
     bit_size: 1
   - name: resumedisable
-    description: "AHB Read Resume Disable.\n\nRaw bit values: false (0) = Val0: Suspended AHB read prefetch resumes when AHB is IDLE.; true (1) = Val1: Suspended AHB read prefetch does not resume once aborted,."
+    description: "AHB Read Resume Disable.\n\nRaw bit values: false (0) = Val0: Suspended AHB read prefetch resumes when AHB is IDLE.; true (1) = Val1: Suspended AHB read prefetch does not resume once aborted."
     bit_offset: 7
     bit_size: 1
   - name: readszalign
@@ -500,19 +463,31 @@ fieldset/FlexspiAlphaFieldsetIndia:
     description: AHB Boundary Alignment.
     bit_offset: 20
     bit_size: 2
-    enum: FlexspiAlphaEnumFoxtrotAlpha
+    enum: Alignment
   - name: aflashbase
+    only_in: '^MCXA'
+    description: AHB Memory-Mapped Flash Base Address.
+    bit_offset: 28
+    bit_size: 4
+  - name: aflashbase
+    only_in: '^MCXN'
     description: AHB Memory-Mapped Flash Base Address.
     bit_offset: 29
     bit_size: 3
-fieldset/Ahbrxbuf0cr:
-  description: AHB Receive Buffer 1 Control 0.
+fieldset/Ahbrxbuf0cr0:
+  description: AHB Receive Buffer 0 Control 0.
   fields:
   - name: bufsz
     description: AHB Receive Buffer Size.
     bit_offset: 0
     bit_size: 8
   - name: mstrid
+    only_in: '^MCXA'
+    description: AHB Controller ID.
+    bit_offset: 16
+    bit_size: 4
+  - name: mstrid
+    only_in: '^MCXN'
     description: AHB Controller ID.
     bit_offset: 16
     bit_size: 5
@@ -528,7 +503,7 @@ fieldset/Ahbrxbuf0cr:
     description: "AHB Read Prefetch Enable.\n\nRaw bit values: false (0) = Value0: Disabled.; true (1) = Value1: Enabled when is enabled."
     bit_offset: 31
     bit_size: 1
-fieldset/FlexspiAlphaFieldsetRomeo:
+fieldset/Ahbspndsts:
   description: AHB Suspend Status.
   fields:
   - name: active
@@ -543,7 +518,7 @@ fieldset/FlexspiAlphaFieldsetRomeo:
     description: Data Left.
     bit_offset: 16
     bit_size: 16
-fieldset/FlexspiAlphaFieldsetSierra:
+fieldset/Dllcr:
   description: DLL Control 0.
   fields:
   - name: dllen
@@ -554,10 +529,20 @@ fieldset/FlexspiAlphaFieldsetSierra:
     description: "DLL reset.\n\nRaw bit values: false (0) = Value0: No function.; true (1) = Value1: Force DLL reset."
     bit_offset: 1
     bit_size: 1
+  - name: forceupdate
+    only_in: '^MCXA'
+    description: Force update.
+    bit_offset: 2
+    bit_size: 1
   - name: slvdlytarget
     description: Target Delay Line.
     bit_offset: 3
     bit_size: 4
+  - name: gateupdate
+    only_in: '^MCXA'
+    description: Gate DLL Update.
+    bit_offset: 7
+    bit_size: 1
   - name: ovrden
     description: "Target Clock Delay Line Override Value Enable.\n\nRaw bit values: false (0) = Value0: Disable.; true (1) = Value1: Enable."
     bit_offset: 8
@@ -570,14 +555,29 @@ fieldset/FlexspiAlphaFieldsetSierra:
     description: Reference Clock Delay Line Phase Adjust Gap. REFPHASEGAP setting of 2h is recommended if DLLEN is set.
     bit_offset: 15
     bit_size: 2
-fieldset/FlexspiAlphaFieldsetTango:
+  - name: refphasestart
+    only_in: '^MCXA'
+    description: Reference Clock Delay Line Start Phase.
+    bit_offset: 17
+    bit_size: 3
+  - name: slvupdateint
+    only_in: '^MCXA'
+    description: Target Delay Line Update Interval.
+    bit_offset: 20
+    bit_size: 8
+  - name: refupdateint
+    only_in: '^MCXA'
+    description: DLL Control Loop Update Interval.
+    bit_offset: 28
+    bit_size: 4
+fieldset/Dlpr:
   description: Data Learning Pattern.
   fields:
   - name: dlp
     description: Data Learning Pattern.
     bit_offset: 0
     bit_size: 32
-fieldset/Flsha1cr:
+fieldset/Flshcr0:
   description: Flash Control 0.
   fields:
   - name: flshsz
@@ -585,18 +585,10 @@ fieldset/Flsha1cr:
     bit_offset: 0
     bit_size: 23
   - name: addrshift
-    description: "AHB Address Shift Function control.\n\nRaw bit values: false (0) = Disable: Disabled.; true (1) = Enable: Enabled."
+    description: AHB Address Shift Function control.
     bit_offset: 29
     bit_size: 1
-  - name: splitwren
-    description: "AHB Write Access Split Function Enable.\n\nRaw bit values: false (0) = Disable: Disable.; true (1) = Enable: Enable."
-    bit_offset: 30
-    bit_size: 1
-  - name: splitrden
-    description: "AHB Read Access Split Function Enable.\n\nRaw bit values: false (0) = Disable: Disable.; true (1) = Enable: Enable."
-    bit_offset: 31
-    bit_size: 1
-fieldset/FlexspiAlphaFieldsetYankee:
+fieldset/Flshcr1:
   description: Flash Control 1.
   fields:
   - name: tcss
@@ -623,7 +615,7 @@ fieldset/FlexspiAlphaFieldsetYankee:
     description: Chip Select Interval.
     bit_offset: 16
     bit_size: 16
-fieldset/FlexspiAlphaFieldsetZulu:
+fieldset/Flshcr2:
   description: Flash Control 2.
   fields:
   - name: ardseqid
@@ -650,16 +642,35 @@ fieldset/FlexspiAlphaFieldsetZulu:
     description: AWRWAIT Unit.
     bit_offset: 28
     bit_size: 3
-    enum: FlexspiAlphaEnumLimaAlpha
+    enum: Awrwaitunit
   - name: clrinstrptr
     description: Clear Instruction Pointer.
     bit_offset: 31
     bit_size: 1
-fieldset/FlexspiAlphaFieldsetAlphaAlpha:
+fieldset/Flshcr3:
+  description: Flash Control 3.
+  fields:
+  - name: siodoidle
+    description: Data pins (SIO) default output level in IDLE state.
+    bit_offset: 0
+    bit_size: 8
+  - name: siodononidle
+    description: Data pins (SIO) default output level in NON-IDLE state (chip Select is asserted).
+    bit_offset: 8
+    bit_size: 8
+  - name: siooeidle
+    description: Data pins (SIO) default output enabled in IDLE state.
+    bit_offset: 16
+    bit_size: 8
+  - name: siooenonidle
+    description: Data pins (SIO) default output enabled in NON-IDLE state (chip Select is asserted).
+    bit_offset: 24
+    bit_size: 8
+fieldset/Flshcr4:
   description: Flash Control 4.
   fields:
   - name: wmopt1
-    description: "Write Mask Option 1.\n\nRaw bit values: false (0) = Disable: When writing to an external device, DQS pin is used as write mask. When flash memory is accessed in individual mode, AHB or IP write burst start address alignment is not limited.; true (1) = Enable: When writing to an external device, DQS pin is not used as write mask. When flash memory is accessed in individual mode, AHB or IP write burst start address alignment is limited."
+    description: Write Mask Option 1.
     bit_offset: 0
     bit_size: 1
   - name: wmena
@@ -670,32 +681,62 @@ fieldset/FlexspiAlphaFieldsetAlphaAlpha:
     description: "Write Mask Enable for Port B.\n\nRaw bit values: false (0) = Val0: Disabled. When writing to external device, DQS(RWDS) pin is not driven.; true (1) = Val1: Enabled. When writing to external device, FlexSPI drives DQS(RWDS) pin as write mask output."
     bit_offset: 3
     bit_size: 1
-fieldset/FlexspiAlphaFieldsetBravoAlpha:
+  - name: sckrstdisabled
+    only_in: '^MCXA'
+    description: "SCLK Reset Disable.\n\nRaw bit values: false (0) = Val0: SCLK is reset to default level before PCS signal is deasserted.; true (1) = Val1: SCLK is reset to default level after PCS signal is deasserted."
+    bit_offset: 4
+    bit_size: 1
+  - name: dqsposcap
+    only_in: '^MCXA'
+    description: "DQS POS Capture.\n\nRaw bit values: false (0) = Val0: DQS falling edge is used to capture the RX data.; true (1) = Val1: DQS rising edge is used to capture the RX data."
+    bit_offset: 5
+    bit_size: 1
+  - name: wmopt1b
+    only_in: '^MCXA'
+    description: "Write Mask Option 1B.\n\nRaw bit values: false (0) = Val0: DQSB used as Write Mask when writing to external device.; true (1) = Val1: DQSB not used as Write Mask when writing to external device."
+    bit_offset: 6
+    bit_size: 1
+  - name: wmopt2b
+    only_in: '^MCXA'
+    description: "Write Mask Option 2B.\n\nRaw bit values: false (0) = Val0: DQSB is used as Write Mask when writing to external device.; true (1) = Val1: DQSB is not used as Write Mask when writing to external device."
+    bit_offset: 7
+    bit_size: 1
+  - name: wmoptdiff
+    only_in: '^MCXA'
+    description: "Write Mask Option Differential.\n\nRaw bit values: false (0) = Val0: Write Mask behaves same on PORTA and PORTB, controlled by WMOPT1 and WMOPT2.; true (1) = Val1: Write Mask behaves differently. WMOPT1 and WMOPT2 control PORTA. WMOPT1B and WMOPT2B control PORTB."
+    bit_offset: 8
+    bit_size: 1
+fieldset/Haddrend:
   description: HADDR REMAP END ADDR.
   fields:
   - name: endstart
     description: End Address of HADDR Remap Range.
     bit_offset: 12
     bit_size: 20
-fieldset/FlexspiAlphaFieldsetCharlieAlpha:
+fieldset/Haddroffset:
   description: HADDR Remap Offset.
   fields:
   - name: addroffset
     description: HADDR Offset.
     bit_offset: 12
     bit_size: 20
-fieldset/FlexspiAlphaFieldsetDeltaAlpha:
+fieldset/Haddrstart:
   description: HADDR REMAP Start Address.
   fields:
   - name: remapen
     description: "AHB Bus Address Remap Enable.\n\nRaw bit values: false (0) = Val0: HADDR REMAP Disabled.; true (1) = Val1: HADDR REMAP Enabled."
     bit_offset: 0
     bit_size: 1
+  - name: swapen
+    only_in: '^MCXA'
+    description: AHB or IP Bus Address Swap Enable.
+    bit_offset: 2
+    bit_size: 1
   - name: addrstart
     description: HADDR Start Address.
     bit_offset: 12
     bit_size: 20
-fieldset/FlexspiAlphaFieldsetEchoAlpha:
+fieldset/Inten:
   description: Interrupt Enable.
   fields:
   - name: ipcmddoneen
@@ -750,84 +791,76 @@ fieldset/FlexspiAlphaFieldsetEchoAlpha:
     description: "IP Command Security Violation Interrupt Enable.\n\nRaw bit values: false (0) = Value0: Disable interrupt or no impact.; true (1) = Value1: Enable interrupt."
     bit_offset: 16
     bit_size: 1
-  - name: ahbgcmerren
-    description: "AHB Read GCM Error Interrupt Enable.\n\nRaw bit values: false (0) = Value0: Disable interrupt or no impact.; true (1) = Value1: Enable interrupt."
-    bit_offset: 17
-    bit_size: 1
-fieldset/FlexspiAlphaFieldsetFoxtrotAlpha:
+fieldset/Intr:
   description: Interrupt.
   fields:
   - name: ipcmddone
-    description: "IP-Triggered Command Sequences Execution Finished.\n\nRaw bit values: false (0) = NoInterrupt: Interrupt condition has not occurred.; true (1) = Interrupt: Interrupt condition has occurred."
+    description: IP-Triggered Command Sequences Execution Finished.
     bit_offset: 0
     bit_size: 1
   - name: ipcmdge
-    description: "IP-Triggered Command Sequences Grant Timeout.\n\nRaw bit values: false (0) = NoInterrupt: Interrupt condition has not occurred.; true (1) = Interrupt: Interrupt condition has occurred."
+    description: IP-Triggered Command Sequences Grant Timeout.
     bit_offset: 1
     bit_size: 1
   - name: ahbcmdge
-    description: "AHB-Triggered Command Sequences Grant Timeout.\n\nRaw bit values: false (0) = NoInterrupt: Interrupt condition has not occurred.; true (1) = Interrupt: Interrupt condition has occurred."
+    description: AHB-Triggered Command Sequences Grant Timeout.
     bit_offset: 2
     bit_size: 1
   - name: ipcmderr
-    description: "IP-Triggered Command Sequences Error.\n\nRaw bit values: false (0) = NoInterrupt: Interrupt condition has not occurred.; true (1) = Interrupt: Interrupt condition has occurred."
+    description: IP-Triggered Command Sequences Error.
     bit_offset: 3
     bit_size: 1
   - name: ahbcmderr
-    description: "AHB-Triggered Command Sequences Error.\n\nRaw bit values: false (0) = NoInterrupt: Interrupt condition has not occurred.; true (1) = Interrupt: Interrupt condition has occurred."
+    description: AHB-Triggered Command Sequences Error.
     bit_offset: 4
     bit_size: 1
   - name: iprxwa
-    description: "IP Receive FIFO Watermark Available.\n\nRaw bit values: false (0) = NoInterrupt: Interrupt condition has not occurred.; true (1) = Interrupt: Interrupt condition has occurred."
+    description: IP Receive FIFO Watermark Available.
     bit_offset: 5
     bit_size: 1
   - name: iptxwe
-    description: "IP Transmit FIFO Watermark Empty.\n\nRaw bit values: false (0) = NoInterrupt: Interrupt condition has not occurred.; true (1) = Interrupt: Interrupt condition has occurred."
+    description: IP Transmit FIFO Watermark Empty.
     bit_offset: 6
     bit_size: 1
   - name: datalearnfail
-    description: "Data Learning Failed.\n\nRaw bit values: false (0) = NoInterrupt: Interrupt condition has not occurred.; true (1) = Interrupt: Interrupt condition has occurred."
+    description: Data Learning Failed.
     bit_offset: 7
     bit_size: 1
   - name: sckstopbyrd
-    description: "SCLK Stopped Due To Full Receive FIFO.\n\nRaw bit values: false (0) = NoInterrupt: Interrupt condition has not occurred.; true (1) = Interrupt: Interrupt condition has occurred."
+    description: SCLK Stopped Due To Full Receive FIFO.
     bit_offset: 8
     bit_size: 1
   - name: sckstopbywr
-    description: "SCLK Stopped Due To Empty Transmit FIFO.\n\nRaw bit values: false (0) = NoInterrupt: Interrupt condition has not occurred.; true (1) = Interrupt: Interrupt condition has occurred."
+    description: SCLK Stopped Due To Empty Transmit FIFO.
     bit_offset: 9
     bit_size: 1
   - name: ahbbustimeout
-    description: "AHB Bus Timeout.\n\nRaw bit values: false (0) = NoInterrupt: Interrupt condition has not occurred.; true (1) = Interrupt: Interrupt condition has occurred."
+    description: AHB Bus Timeout.
     bit_offset: 10
     bit_size: 1
   - name: seqtimeout
-    description: "Sequence Execution Timeout.\n\nRaw bit values: false (0) = NoInterrupt: Interrupt condition has not occurred.; true (1) = Interrupt: Interrupt condition has occurred."
+    description: Sequence Execution Timeout.
     bit_offset: 11
     bit_size: 1
   - name: ipcmdsecurevio
-    description: "IP Command Security Violation.\n\nRaw bit values: false (0) = NoInterrupt: Interrupt condition has not occurred.; true (1) = Interrupt: Interrupt condition has occurred."
+    description: IP Command Security Violation.
     bit_offset: 16
     bit_size: 1
-  - name: ahbgcmerr
-    description: "AHB Read GCM Error.\n\nRaw bit values: false (0) = NoInterrupt: Interrupt condition has not occurred.; true (1) = Interrupt: Interrupt condition has occurred."
-    bit_offset: 17
-    bit_size: 1
-fieldset/FlexspiAlphaFieldsetGolfAlpha:
+fieldset/Ipcmd:
   description: IP Command.
   fields:
   - name: trg
     description: "Command Trigger.\n\nRaw bit values: false (0) = Value0: No action.; true (1) = Value1: Start the IP command that the IPCR0 and IPCR1 registers define."
     bit_offset: 0
     bit_size: 1
-fieldset/FlexspiAlphaFieldsetHotelAlpha:
+fieldset/Ipcr0:
   description: IP Control 0.
   fields:
   - name: sfar
     description: Serial Flash Address.
     bit_offset: 0
     bit_size: 32
-fieldset/FlexspiAlphaFieldsetIndiaAlpha:
+fieldset/Ipcr1:
   description: IP Control 1.
   fields:
   - name: idatsz
@@ -843,10 +876,10 @@ fieldset/FlexspiAlphaFieldsetIndiaAlpha:
     bit_offset: 24
     bit_size: 3
   - name: iparen
-    description: "Parallel Mode Enable for IP Commands.\n\nRaw bit values: false (0) = Disable: Disabled. Flash memory is accessed in Individual mode.; true (1) = Enable: Enabled. Flash memory is accessed in Parallel mode."
+    description: Parallel Mode Enable for IP Commands.
     bit_offset: 31
     bit_size: 1
-fieldset/FlexspiAlphaFieldsetJulietAlpha:
+fieldset/Ipcr2:
   description: IP Control 2.
   fields:
   - name: ipblkahbreq
@@ -861,7 +894,7 @@ fieldset/FlexspiAlphaFieldsetJulietAlpha:
     description: "IP Command Blocking All AHB Command Enable.\n\nRaw bit values: false (0) = Value0: IP commands only block AHB commands that affect the IPED region.; true (1) = Value1: IP commands block all AHB commands."
     bit_offset: 2
     bit_size: 1
-fieldset/FlexspiAlphaFieldsetKiloAlpha:
+fieldset/Ipedctrl:
   description: IPED Function Control.
   fields:
   - name: config
@@ -884,18 +917,6 @@ fieldset/FlexspiAlphaFieldsetKiloAlpha:
     description: "AHB Read IPED CTR Mode Decryption Enable.\n\nRaw bit values: false (0) = Val0: Disable.; true (1) = Val1: Enable."
     bit_offset: 4
     bit_size: 1
-  - name: ipgcmwr
-    description: "IP Write GCM Mode Enable.\n\nRaw bit values: false (0) = Val0: Disabled.; true (1) = Val1: Enabled."
-    bit_offset: 6
-    bit_size: 1
-  - name: ahgcmwr
-    description: "AHB Write IPED GCM Mode Encryption Enable.\n\nRaw bit values: false (0) = Val0: Disable.; true (1) = Val1: Enable."
-    bit_offset: 7
-    bit_size: 1
-  - name: ahbgcmrd
-    description: "AHB Read IPED GCM Mode Decryption Enable.\n\nRaw bit values: false (0) = Val0: Disable.; true (1) = Val1: Enable."
-    bit_offset: 8
-    bit_size: 1
   - name: iped_protect
     description: "IPED Protection.\n\nRaw bit values: false (0) = Val0: No restrictions.; true (1) = Val1: Only privileged controllers can write IPED registers."
     bit_offset: 9
@@ -904,125 +925,30 @@ fieldset/FlexspiAlphaFieldsetKiloAlpha:
     description: "Abort Current Decryption or Encryption.\n\nRaw bit values: false (0) = Val0: No function.; true (1) = Val1: Aborts current decryption or encryption and waits for the next start operation."
     bit_offset: 10
     bit_size: 1
-fieldset/FlexspiAlphaFieldsetLimaAlpha:
-  description: IPED Context0 Additional Authenticated Data0.
+fieldset/Ipedctx0end:
+  description: End Address of Region.
   fields:
-  - name: ctx0_aad0
-    description: CTX AAD.
-    bit_offset: 0
-    bit_size: 32
-fieldset/FlexspiAlphaFieldsetMikeAlpha:
-  description: IPED Context0 Additional Authenticated Data1.
-  fields:
-  - name: ctx0_aad1
-    description: CTX AAD.
-    bit_offset: 0
-    bit_size: 32
-fieldset/FlexspiAlphaFieldsetOscarAlpha:
+  - name: end_address
+    description: End Address of IPED Region.
+    bit_offset: 8
+    bit_size: 24
+fieldset/Ipedctx0iv0:
   description: IPED Context0 IV0.
   fields:
   - name: ctx0_iv0
     description: Lowest 32 bits of IV for region 0.
     bit_offset: 0
     bit_size: 32
-fieldset/FlexspiAlphaFieldsetPapaAlpha:
+fieldset/Ipedctx0iv1:
   description: IPED Context0 IV1.
   fields:
   - name: ctx0_iv1
     description: Highest 32 bits of IV for region 0.
     bit_offset: 0
     bit_size: 32
-fieldset/FlexspiAlphaFieldsetRomeoAlpha:
-  description: IPED Context1 Additional Authenticated Data0.
-  fields:
-  - name: ctx1_aad0
-    description: CTX AAD.
-    bit_offset: 0
-    bit_size: 32
-fieldset/FlexspiAlphaFieldsetSierraAlpha:
-  description: IPED Context1 Additional Authenticated Data1.
-  fields:
-  - name: ctx1_aad1
-    description: CTX AAD.
-    bit_offset: 0
-    bit_size: 32
-fieldset/FlexspiAlphaFieldsetUniformAlpha:
-  description: IPED Context1 IV0.
-  fields:
-  - name: ctx1_iv0
-    description: Lowest 32 bits of IV for region 1.
-    bit_offset: 0
-    bit_size: 32
-fieldset/FlexspiAlphaFieldsetVictorAlpha:
-  description: IPED Context1 IV1.
-  fields:
-  - name: ctx1_iv1
-    description: Highest 32 bits of IV for region 1.
-    bit_offset: 0
-    bit_size: 32
-fieldset/FlexspiAlphaFieldsetXrayAlpha:
-  description: IPED Context2 Additional Authenticated Data0.
-  fields:
-  - name: ctx2_aad0
-    description: CTX AAD.
-    bit_offset: 0
-    bit_size: 32
-fieldset/FlexspiAlphaFieldsetYankeeAlpha:
-  description: IPED Context2 Additional Authenticated Data1.
-  fields:
-  - name: ctx2_aad1
-    description: CTX AAD.
-    bit_offset: 0
-    bit_size: 32
-fieldset/FlexspiAlphaFieldsetAlphaBravo:
-  description: IPED Context2 IV0.
-  fields:
-  - name: ctx2_iv0
-    description: Lowest 32 bits of IV for region 2.
-    bit_offset: 0
-    bit_size: 32
-fieldset/FlexspiAlphaFieldsetBravoBravo:
-  description: IPED Context2 IV1.
-  fields:
-  - name: ctx2_iv1
-    description: Highest 32 bits of IV for region 2.
-    bit_offset: 0
-    bit_size: 32
-fieldset/FlexspiAlphaFieldsetDeltaBravo:
-  description: IPED Context3 Additional Authenticated Data0.
-  fields:
-  - name: ctx3_aad0
-    description: CTX AAD.
-    bit_offset: 0
-    bit_size: 32
-fieldset/FlexspiAlphaFieldsetEchoBravo:
-  description: IPED Context3 Additional Authenticated Data1.
-  fields:
-  - name: ctx3_aad1
-    description: CTX AAD.
-    bit_offset: 0
-    bit_size: 32
-fieldset/FlexspiAlphaFieldsetGolfBravo:
-  description: IPED Context3 IV0.
-  fields:
-  - name: ctx3_iv0
-    description: Lowest 32 bits of IV for region 3.
-    bit_offset: 0
-    bit_size: 32
-fieldset/FlexspiAlphaFieldsetHotelBravo:
-  description: IPED Context3 IV1.
-  fields:
-  - name: ctx3_iv1
-    description: Highest 32 bits of IV for region 3.
-    bit_offset: 0
-    bit_size: 32
-fieldset/Ipedctx0start2:
+fieldset/Ipedctx0start:
   description: Start Address of Region.
   fields:
-  - name: gcm
-    description: "GCM Mode Enable.\n\nRaw bit values: false (0) = Value0: Disabled. CTR mode is used.; true (1) = Value1: Enabled. GCM mode is used."
-    bit_offset: 0
-    bit_size: 1
   - name: ahbbuserror_dis
     description: "AHB Bus Error Disable.\n\nRaw bit values: false (0) = Value0: AHB bus errors enabled.; true (1) = Value1: AHB bus errors disabled."
     bit_offset: 1
@@ -1031,98 +957,91 @@ fieldset/Ipedctx0start2:
     description: Start Address.
     bit_offset: 8
     bit_size: 24
-fieldset/FlexspiAlphaFieldsetJulietBravo:
-  description: IPED Context4 Additional Authenticated Data0.
+fieldset/Ipedctx1iv0:
+  description: IPED Context1 IV0.
   fields:
-  - name: ctx4_aad0
-    description: CTX AAD.
+  - name: ctx1_iv0
+    description: Lowest 32 bits of IV for region 1.
     bit_offset: 0
     bit_size: 32
-fieldset/FlexspiAlphaFieldsetKiloBravo:
-  description: IPED Context4 Additional Authenticated Data1.
+fieldset/Ipedctx1iv1:
+  description: IPED Context1 IV1.
   fields:
-  - name: ctx4_aad1
-    description: CTX AAD.
+  - name: ctx1_iv1
+    description: Highest 32 bits of IV for region 1.
     bit_offset: 0
     bit_size: 32
-fieldset/Ipedctx0end2:
-  description: End Address of Region.
+fieldset/Ipedctx2iv0:
+  description: IPED Context2 IV0.
   fields:
-  - name: end_address
-    description: End Address of IPED Region.
-    bit_offset: 8
-    bit_size: 24
-fieldset/FlexspiAlphaFieldsetMikeBravo:
+  - name: ctx2_iv0
+    description: Lowest 32 bits of IV for region 2.
+    bit_offset: 0
+    bit_size: 32
+fieldset/Ipedctx2iv1:
+  description: IPED Context2 IV1.
+  fields:
+  - name: ctx2_iv1
+    description: Highest 32 bits of IV for region 2.
+    bit_offset: 0
+    bit_size: 32
+fieldset/Ipedctx3iv0:
+  description: IPED Context3 IV0.
+  fields:
+  - name: ctx3_iv0
+    description: Lowest 32 bits of IV for region 3.
+    bit_offset: 0
+    bit_size: 32
+fieldset/Ipedctx3iv1:
+  description: IPED Context3 IV1.
+  fields:
+  - name: ctx3_iv1
+    description: Highest 32 bits of IV for region 3.
+    bit_offset: 0
+    bit_size: 32
+fieldset/Ipedctx4iv0:
   description: IPED Context4 IV0.
   fields:
   - name: ctx4_iv0
     description: Lowest 32 bits of IV for region 4.
     bit_offset: 0
     bit_size: 32
-fieldset/FlexspiAlphaFieldsetNovemberBravo:
+fieldset/Ipedctx4iv1:
   description: IPED Context4 IV1.
   fields:
   - name: ctx4_iv1
     description: Highest 32 bits of IV for region 4.
     bit_offset: 0
     bit_size: 32
-fieldset/FlexspiAlphaFieldsetPapaBravo:
-  description: IPED Context5 Additional Authenticated Data0.
-  fields:
-  - name: ctx5_aad0
-    description: CTX AAD.
-    bit_offset: 0
-    bit_size: 32
-fieldset/FlexspiAlphaFieldsetQuebecBravo:
-  description: IPED Context5 Additional Authenticated Data1.
-  fields:
-  - name: ctx5_aad1
-    description: CTX AAD.
-    bit_offset: 0
-    bit_size: 32
-fieldset/FlexspiAlphaFieldsetSierraBravo:
+fieldset/Ipedctx5iv0:
   description: IPED Context5 IV0.
   fields:
   - name: ctx5_iv0
     description: Lowest 32 bits of IV for region 5.
     bit_offset: 0
     bit_size: 32
-fieldset/FlexspiAlphaFieldsetTangoBravo:
+fieldset/Ipedctx5iv1:
   description: IPED Context5 IV1.
   fields:
   - name: ctx5_iv1
     description: Highest 32 bits of IV for region 5.
     bit_offset: 0
     bit_size: 32
-fieldset/FlexspiAlphaFieldsetVictorBravo:
-  description: IPED Context6 Additional Authenticated Data0.
-  fields:
-  - name: ctx6_aad0
-    description: CTX AAD.
-    bit_offset: 0
-    bit_size: 32
-fieldset/FlexspiAlphaFieldsetWhiskeyBravo:
-  description: IPED Context6 Additional Authenticated Data1.
-  fields:
-  - name: ctx6_aad1
-    description: CTX AAD.
-    bit_offset: 0
-    bit_size: 32
-fieldset/FlexspiAlphaFieldsetYankeeBravo:
+fieldset/Ipedctx6iv0:
   description: IPED Context6 IV0.
   fields:
   - name: ctx6_iv0
     description: Lowest 32 bits of IV for region 6.
     bit_offset: 0
     bit_size: 32
-fieldset/FlexspiAlphaFieldsetZuluBravo:
+fieldset/Ipedctx6iv1:
   description: IPED Context6 IV1.
   fields:
   - name: ctx6_iv1
     description: Highest 32 bits of IV for region 6.
     bit_offset: 0
     bit_size: 32
-fieldset/FlexspiAlphaFieldsetBravoCharlie:
+fieldset/Ipedctxctrl0:
   description: IPED context control 0.
   fields:
   - name: ctx0_freeze0
@@ -1153,7 +1072,7 @@ fieldset/FlexspiAlphaFieldsetBravoCharlie:
     description: Context Register Freeze for Region 6.
     bit_offset: 12
     bit_size: 2
-fieldset/FlexspiAlphaFieldsetCharlieCharlie:
+fieldset/Ipedctxctrl1:
   description: IPED context control 1.
   fields:
   - name: ctx0_freeze1
@@ -1184,7 +1103,7 @@ fieldset/FlexspiAlphaFieldsetCharlieCharlie:
     description: Context Register Freeze for Region 6.
     bit_offset: 12
     bit_size: 2
-fieldset/FlexspiAlphaFieldsetDeltaCharlie:
+fieldset/Iprxfcr:
   description: IP Receive FIFO Control.
   fields:
   - name: clriprxf
@@ -1199,7 +1118,7 @@ fieldset/FlexspiAlphaFieldsetDeltaCharlie:
     description: IP Receive FIFO Watermark Level.
     bit_offset: 2
     bit_size: 7
-fieldset/FlexspiAlphaFieldsetEchoCharlie:
+fieldset/Iprxfsts:
   description: IP Receive FIFO Status.
   fields:
   - name: fill
@@ -1210,21 +1129,21 @@ fieldset/FlexspiAlphaFieldsetEchoCharlie:
     description: Read Data Counter.
     bit_offset: 16
     bit_size: 16
-fieldset/Ipsnszend:
-  description: IPS Nonsecure Region 1 End Address.
+fieldset/Ipsnszend0:
+  description: IPS Nonsecure Region 0 End Address.
   fields:
   - name: end_address
     description: End Address of Nonsecure Region.
     bit_offset: 12
     bit_size: 20
-fieldset/Ipsnszstart:
+fieldset/Ipsnszstart0:
   description: IPS Nonsecure Region 0 Start Address.
   fields:
   - name: start_address
     description: Start Address of Nonsecure Region.
     bit_offset: 12
     bit_size: 20
-fieldset/FlexspiAlphaFieldsetJulietCharlie:
+fieldset/Iptxfcr:
   description: IP Transmit FIFO Control.
   fields:
   - name: clriptxf
@@ -1239,7 +1158,7 @@ fieldset/FlexspiAlphaFieldsetJulietCharlie:
     description: Transmit Watermark Level.
     bit_offset: 2
     bit_size: 7
-fieldset/FlexspiAlphaFieldsetKiloCharlie:
+fieldset/Iptxfsts:
   description: IP Transmit FIFO Status.
   fields:
   - name: fill
@@ -1250,7 +1169,7 @@ fieldset/FlexspiAlphaFieldsetKiloCharlie:
     description: Write Data Counter.
     bit_offset: 16
     bit_size: 16
-fieldset/FlexspiAlphaFieldsetLimaCharlie:
+fieldset/Lut:
   description: Lookup Table x.
   fields:
   - name: operand0
@@ -1277,7 +1196,7 @@ fieldset/FlexspiAlphaFieldsetLimaCharlie:
     description: OPCODE1.
     bit_offset: 26
     bit_size: 6
-fieldset/FlexspiAlphaFieldsetMikeCharlie:
+fieldset/Lutcr:
   description: LUT Control.
   fields:
   - name: lock
@@ -1292,14 +1211,14 @@ fieldset/FlexspiAlphaFieldsetMikeCharlie:
     description: "LUT Protection.\n\nRaw bit values: false (0) = Value0: Not protected. All IPS controllers can access LUTCR and LUT memory.; true (1) = Value1: Protected. Only secure IPS controller can change the value of LUTCR and write to LUT memory."
     bit_offset: 2
     bit_size: 1
-fieldset/FlexspiAlphaFieldsetNovemberCharlie:
+fieldset/Lutkey:
   description: LUT Key.
   fields:
   - name: key
     description: LUT Key.
     bit_offset: 0
     bit_size: 32
-fieldset/FlexspiAlphaFieldsetOscarCharlie:
+fieldset/Mcr0:
   description: Module Control 0.
   fields:
   - name: swreset
@@ -1310,16 +1229,32 @@ fieldset/FlexspiAlphaFieldsetOscarCharlie:
     description: "Module Disable.\n\nRaw bit values: false (0) = Val0: No impact.; true (1) = Val1: Module disable."
     bit_offset: 1
     bit_size: 1
+  - name: endcfg
+    only_in: '^MCXA'
+    description: AHB and IPS Bus Endian Configuration.
+    bit_offset: 2
+    bit_size: 2
+    enum: Endcfg
   - name: rxclksrc
     description: Sample Clock Source for Flash Reading.
     bit_offset: 4
     bit_size: 2
-    enum: FlexspiAlphaEnumLimaDelta
+    enum: Rxclksrc
+  - name: ardfen
+    only_in: '^MCXA'
+    description: "AHB Read Access to IP Receive FIFO Enable.\n\nRaw bit values: false (0) = Val0: AHB read access disabled. IP bus reads IP receive FIFO. AHB Bus read access to IP receive FIFO memory space produces bus error.; true (1) = Val1: AHB read access enabled. AHB bus reads IP receive FIFO. IP Bus read access to IP receive FIFO memory space returns data zero and causes no bus error."
+    bit_offset: 6
+    bit_size: 1
+  - name: atdfen
+    only_in: '^MCXA'
+    description: "AHB Write Access to IP Transmit FIFO Enable.\n\nRaw bit values: false (0) = Val0: AHB write access disabled. IP bus writes to IP transmit FIFO. AHB bus write access to IP transmit FIFO memory space produces bus error.; true (1) = Val1: AHB write access enabled. AHB bus writes to IP transmit FIFO. IP Bus write access to IP transmit FIFO memory space is ignored and causes no bus error."
+    bit_offset: 7
+    bit_size: 1
   - name: serclkdiv
     description: Serial Root Clock Divider.
     bit_offset: 8
     bit_size: 3
-    enum: FlexspiAlphaEnumYankeeDelta
+    enum: Serclkdiv
   - name: hsen
     description: "Half Speed Serial Flash Memory Access Enable.\n\nRaw bit values: false (0) = Val0: Disable.; true (1) = Val1: Enable."
     bit_offset: 11
@@ -1329,15 +1264,15 @@ fieldset/FlexspiAlphaFieldsetOscarCharlie:
     bit_offset: 12
     bit_size: 1
   - name: combinationen
-    description: "Combination Mode Enable.\n\nRaw bit values: false (0) = Disable: Disable.; true (1) = Enable: Enable."
+    description: Combination Mode Enable.
     bit_offset: 13
     bit_size: 1
   - name: sckfreerunen
-    description: "SCLK Free-running Enable.\n\nRaw bit values: false (0) = Disable: Disable.; true (1) = Enable: Enable."
+    description: SCLK Free-running Enable.
     bit_offset: 14
     bit_size: 1
   - name: learnen
-    description: "Data Learning Enable.\n\nRaw bit values: false (0) = Disable: Disable.; true (1) = Enable: Enable."
+    description: Data Learning Enable.
     bit_offset: 15
     bit_size: 1
   - name: ipgrantwait
@@ -1348,7 +1283,7 @@ fieldset/FlexspiAlphaFieldsetOscarCharlie:
     description: Timeouts Wait Cycle for AHB command Grant.
     bit_offset: 24
     bit_size: 8
-fieldset/FlexspiAlphaFieldsetPapaCharlie:
+fieldset/Mcr1:
   description: Module Control 1.
   fields:
   - name: ahbbuswait
@@ -1359,12 +1294,67 @@ fieldset/FlexspiAlphaFieldsetPapaCharlie:
     description: Command Sequence Wait.
     bit_offset: 16
     bit_size: 16
-fieldset/FlexspiAlphaFieldsetQuebecCharlie:
+fieldset/Mcr2:
   description: Module Control 2.
   fields:
+  - name: abortoncmden
+    only_in: '^MCXA'
+    description: "Abort on Command Enable.\n\nRaw bit values: false (0) = Val0: When command abort request is received during CMD instruction, command sequence waits for the CMD instruction to complete instead of aborting immediately.; true (1) = Val1: When command abort request is received during CMD instruction, command sequence is aborted immediately."
+    bit_offset: 0
+    bit_size: 1
+  - name: abortonraddren
+    only_in: '^MCXA'
+    description: Allow Command Sequence Abort during RADDR.
+    bit_offset: 1
+    bit_size: 1
+  - name: abortoncaddren
+    only_in: '^MCXA'
+    description: Allow Command Sequence Abort during CADDR.
+    bit_offset: 2
+    bit_size: 1
+  - name: abortonmodeen
+    only_in: '^MCXA'
+    description: Allow Command Sequence Abort during MODE.
+    bit_offset: 3
+    bit_size: 1
+  - name: abortondummyen
+    only_in: '^MCXA'
+    description: Allow Command Sequence Abort during DUMMY.
+    bit_offset: 4
+    bit_size: 1
+  - name: abortonwriteen
+    only_in: '^MCXA'
+    description: Allow Command Sequence Abort during WRITE.
+    bit_offset: 5
+    bit_size: 1
+  - name: abortonreaden
+    only_in: '^MCXA'
+    description: Allow Command Sequence Abort during READ.
+    bit_offset: 6
+    bit_size: 1
+  - name: abortonlearnen
+    only_in: '^MCXA'
+    description: Allow Command Sequence Abort during LEARN.
+    bit_offset: 7
+    bit_size: 1
+  - name: abortondatszen
+    only_in: '^MCXA'
+    description: Allow Command Sequence Abort during DATSZ.
+    bit_offset: 8
+    bit_size: 1
   - name: clrahbbufopt
     description: "Clear AHB Buffer.\n\nRaw bit values: false (0) = Val0: Not cleared automatically.; true (1) = Val1: Cleared automatically."
     bit_offset: 11
+    bit_size: 1
+  - name: sck2opt
+    only_in: '^MCXA'
+    description: "SCLK2 Toggle Output.\n\nRaw bit values: false (0) = Val0: SCLK2 output clock toggles for READ and LEARN instructions only.; true (1) = Val1: SCLK2 output clock toggles for entire sequence."
+    bit_offset: 12
+    bit_size: 1
+  - name: tstmd
+    only_in: '^MCXA'
+    description: "Test Mode Enable.\n\nRaw bit values: false (0) = Val0: Disable. Sequence execution is started when IP or AHB command triggers it as normal.; true (1) = Val1: Enable. Sequence execution is not started after IP or AHB command triggers it. It remains blocked until ipt_tester_trigger input (another pin for test) is high. A high pulse of serial clock domain is required."
+    bit_offset: 13
     bit_size: 1
   - name: clrlearnphase
     description: "Clear Learn Phase Selection.\n\nRaw bit values: false (0) = Val0: No impact.; true (1) = Val1: Reset sample clock phase selection to 0."
@@ -1374,15 +1364,31 @@ fieldset/FlexspiAlphaFieldsetQuebecCharlie:
     description: "Same Device Enable.\n\nRaw bit values: false (0) = IndividualParallel: In Individual mode, FLSHA1CRx and FLSHA2CRx, FLSHB1CRx and FLSHB2CRx settings are applied to Flash A1, A2, B1, B2 separately. In Parallel mode, FLSHA1CRx register setting is applied to Flash A1 and B1, FLSHA2CRx register setting is applied to Flash A2 and B2. FLSHB1CRx and FLSHB2CRx register settings are ignored.; true (1) = Enable: FLSHA1CR0, FLSHA1CR1, and FLSHA1CR2 register settings are applied to Flash A1, A2, B1, B2. FLSHA2CRx, FLSHB1CRx, and FLSHB2CRx settings are ignored."
     bit_offset: 15
     bit_size: 1
+  - name: flashdqsopt
+    only_in: '^MCXA'
+    description: "Flash DQS Option.\n\nRaw bit values: false (0) = Val0: FlexSPI drives toggling SCLK output until it receives all flash read data bits. There will be an extra SCLK cycle after all read data bits are returned on SPI bus.; true (1) = Val1: FlexSPI drives SCLK output according to read data size and pad number (no extra SCLK toggling). If there is DQS latency, FlexSPI receives less data than required. Never set this bit if there is DQS latency."
+    bit_offset: 16
+    bit_size: 1
+  - name: rxdelayopt
+    only_in: '^MCXA'
+    description: Option bit for RX data sampling (when MCR0[RXCLKSRC] is not set to 0x3), for internal use only.
+    bit_offset: 17
+    bit_size: 2
+    enum: Rxdelayopt
   - name: sckbdiffopt
     description: "SCLK Port B Differential Output.\n\nRaw bit values: false (0) = Val1: Use B_SCLK pad as port B SCLK clock output. Port B flash memory access is available.; true (1) = Val0: Use B_SCLK pad as port A SCLK inverted clock output (Differential clock to A_SCLK). Port B flash memory access is not available."
     bit_offset: 19
+    bit_size: 1
+  - name: clkphaserst
+    only_in: '^MCXA'
+    description: Clock Phase Reset.
+    bit_offset: 20
     bit_size: 1
   - name: rxclksrc_b
     description: Port B Receiver Clock Source.
     bit_offset: 21
     bit_size: 2
-    enum: FlexspiAlphaEnumMikeDelta
+    enum: RxclksrcB
   - name: rx_clk_src_diff
     description: "Sample Clock Source Different.\n\nRaw bit values: false (0) = Value0: Use MCR0[RXCLKSRC] for Port A and Port B. MCR2[RXCLKSRC_B] is ignored and MCR0[RXCLKSRC] selects the Sample Clock source for Flash Reading of both ports A and B.; true (1) = Value1: Use MCR0[RXCLKSRC] for Port A, and MCR2[RXCLKSRC_B] for Port B. MCR0[RXCLKSRC] selects the Sample Clock source for Flash Reading of port A (A_SCLK) and MCR2[RXCLKSRC_B] selects the Sample Clock source for Flash Reading of port B (B_SCLK)."
     bit_offset: 23
@@ -1391,14 +1397,54 @@ fieldset/FlexspiAlphaFieldsetQuebecCharlie:
     description: Resume Wait Duration.
     bit_offset: 24
     bit_size: 8
-fieldset/FlexspiAlphaFieldsetRomeoCharlie:
+fieldset/Misccr2:
+  description: Misc Control 2.
+  fields:
+  - name: learnphasegap
+    description: Data Learning Clock Phase Gap.
+    bit_offset: 0
+    bit_size: 2
+    enum: Learnphasegap
+  - name: phaserstopt
+    description: Clock Phase Reset Output.
+    bit_offset: 2
+    bit_size: 2
+    enum: Phaserstopt
+  - name: doeopt
+    description: "Data Line Output Delay Enable.\n\nRaw bit values: false (0) = Val0: Data line output enable de-assertion is delayed for one cycle.; true (1) = Val1: Data line output enable de-assertion is not delayed for one cycle."
+    bit_offset: 4
+    bit_size: 1
+  - name: rwdsoeopt
+    description: "RWDS Output Enable De-assertion Delay.\n\nRaw bit values: false (0) = Val0: RWDS output enable de-assertion is delayed for one cycle.; true (1) = Val1: RWDS output enable de-assertion is not delayed for one cycle."
+    bit_offset: 5
+    bit_size: 1
+  - name: otfad_swreset
+    description: OTFAD Software Reset.
+    bit_offset: 6
+    bit_size: 1
+  - name: timerextend
+    description: Timer Extend.
+    bit_offset: 7
+    bit_size: 1
+  - name: ipedmux_swreset
+    description: Software Reset for IPED MUX.
+    bit_offset: 8
+    bit_size: 1
+fieldset/Misccr3:
+  description: Misc Control 3.
+  fields:
+  - name: tx_fifo_wr_delay
+    description: Number of AHB clk delays between internal async TX FIFO push.
+    bit_offset: 16
+    bit_size: 4
+fieldset/Rfdr:
   description: IP Receive FIFO Data x.
   fields:
   - name: rxdata
     description: Receive Data.
     bit_offset: 0
     bit_size: 32
-fieldset/FlexspiAlphaFieldsetSierraCharlie:
+fieldset/Sts0:
   description: Status 0.
   fields:
   - name: seqidle
@@ -1413,7 +1459,7 @@ fieldset/FlexspiAlphaFieldsetSierraCharlie:
     description: ARB Command Source.
     bit_offset: 2
     bit_size: 2
-    enum: FlexspiAlphaEnumHotelAlpha
+    enum: Arbcmdsrc
   - name: datalearnphasea
     description: Data Learning Phase Selection on Port A.
     bit_offset: 4
@@ -1422,7 +1468,7 @@ fieldset/FlexspiAlphaFieldsetSierraCharlie:
     description: Data Learning Phase Selection on Port B.
     bit_offset: 8
     bit_size: 4
-fieldset/FlexspiAlphaFieldsetTangoCharlie:
+fieldset/Sts1:
   description: Status 1.
   fields:
   - name: ahbcmderrid
@@ -1433,7 +1479,7 @@ fieldset/FlexspiAlphaFieldsetTangoCharlie:
     description: AHB Command Error Code.
     bit_offset: 8
     bit_size: 4
-    enum: FlexspiAlphaEnumEcho
+    enum: Ahbcmderrcode
   - name: ipcmderrid
     description: IP Command Error ID.
     bit_offset: 16
@@ -1442,8 +1488,8 @@ fieldset/FlexspiAlphaFieldsetTangoCharlie:
     description: IP Command Error Code.
     bit_offset: 24
     bit_size: 4
-    enum: FlexspiAlphaEnumYankeeBravo
-fieldset/FlexspiAlphaFieldsetUniformCharlie:
+    enum: Ipcmderrcode
+fieldset/Sts2:
   description: Status 2.
   fields:
   - name: aslvlock
@@ -1478,19 +1524,22 @@ fieldset/FlexspiAlphaFieldsetUniformCharlie:
     description: Flash B Sample Clock Reference Delay Line Delay Cell Number.
     bit_offset: 24
     bit_size: 6
-fieldset/FlexspiAlphaFieldsetVictorCharlie:
+fieldset/Tfdr:
   description: IP TX FIFO Data x.
   fields:
   - name: txdata
     description: Transmit Data.
     bit_offset: 0
     bit_size: 32
-enum/FlexspiAlphaEnumEcho:
+enum/Ahbcmderrcode:
   bit_size: 4
   variants:
   - name: Val0
     description: No error.
     value: 0
+  - name: Val1
+    description: Write or read data size is not a multiple of two bytes while parallel mode is enabled (AHBCR[APAREN] = 1). This error only occurs when FLSHCR4[WMOPT] = 1.
+    value: 1
   - name: Val2
     description: AHB Write command with JMP_ON_CS instruction used in the sequence.
     value: 2
@@ -1506,7 +1555,7 @@ enum/FlexspiAlphaEnumEcho:
   - name: Val6
     description: Sequence execution timeout.
     value: 14
-enum/FlexspiAlphaEnumFoxtrotAlpha:
+enum/Alignment:
   bit_size: 2
   variants:
   - name: Bit0
@@ -1521,7 +1570,7 @@ enum/FlexspiAlphaEnumFoxtrotAlpha:
   - name: Bit3
     description: 256 bytes.
     value: 3
-enum/FlexspiAlphaEnumHotelAlpha:
+enum/Arbcmdsrc:
   bit_size: 2
   variants:
   - name: Val0
@@ -1536,7 +1585,7 @@ enum/FlexspiAlphaEnumHotelAlpha:
   - name: Val3
     description: Trigger source is a suspended command that has resumed.
     value: 3
-enum/FlexspiAlphaEnumLimaAlpha:
+enum/Awrwaitunit:
   bit_size: 3
   variants:
   - name: Val0
@@ -1563,12 +1612,30 @@ enum/FlexspiAlphaEnumLimaAlpha:
   - name: Val7
     description: '32768.'
     value: 7
-enum/FlexspiAlphaEnumYankeeBravo:
+enum/Endcfg:
+  bit_size: 2
+  variants:
+  - name: Val0
+    description: 64-bit Little Endian.
+    value: 0
+  - name: Val1
+    description: 64-bit Big Endian.
+    value: 1
+  - name: Val2
+    description: 32-bit Little Endian.
+    value: 2
+  - name: Val3
+    description: 32-bit Big Endian.
+    value: 3
+enum/Ipcmderrcode:
   bit_size: 4
   variants:
   - name: Val0
     description: No error.
     value: 0
+  - name: Val1
+    description: Write or read data size is not a multiple of two bytes while parallel mode is enabled (IPCR0[IPAREN] = 1). This error only occurs when FLSHCR4[WMOPT] = 1.
+    value: 1
   - name: Val2
     description: IP command with JMP_ON_CS instruction used in the sequence.
     value: 2
@@ -1590,7 +1657,37 @@ enum/FlexspiAlphaEnumYankeeBravo:
   - name: Val8
     description: Flash boundary crossed.
     value: 15
-enum/FlexspiAlphaEnumLimaDelta:
+enum/Learnphasegap:
+  bit_size: 2
+  variants:
+  - name: Val0
+    description: N = 2.
+    value: 0
+  - name: Val1
+    description: N = 3.
+    value: 1
+  - name: Val2
+    description: N = 4.
+    value: 2
+  - name: Val3
+    description: N = 5.
+    value: 3
+enum/Phaserstopt:
+  bit_size: 2
+  variants:
+  - name: Val0
+    description: 0.5 cycles.
+    value: 0
+  - name: Val1
+    description: 1.5 cycles.
+    value: 1
+  - name: Val2
+    description: 2.5 cycles.
+    value: 2
+  - name: Val3
+    description: 3.5 cycles.
+    value: 3
+enum/Rxclksrc:
   bit_size: 2
   variants:
   - name: Val0
@@ -1605,7 +1702,7 @@ enum/FlexspiAlphaEnumLimaDelta:
   - name: Val3
     description: Flash-memory-provided read strobe and input from DQS pad.
     value: 3
-enum/FlexspiAlphaEnumMikeDelta:
+enum/RxclksrcB:
   bit_size: 2
   variants:
   - name: Val0
@@ -1620,7 +1717,22 @@ enum/FlexspiAlphaEnumMikeDelta:
   - name: Val3
     description: Flash-memory-provided read strobe and input from DQS pad.
     value: 3
-enum/FlexspiAlphaEnumYankeeDelta:
+enum/Rxdelayopt:
+  bit_size: 2
+  variants:
+  - name: Val0
+    description: FlexSPI will sample RX data lines 4 cycles after SCLK edge.
+    value: 0
+  - name: Val1
+    description: FlexSPI will sample RX data lines 5 cycles after SCLK edge.
+    value: 1
+  - name: Val2
+    description: FlexSPI will sample RX data lines 6 cycles after SCLK edge.
+    value: 2
+  - name: Val3
+    description: FlexSPI will sample RX data lines 7 cycles after SCLK edge.
+    value: 3
+enum/Serclkdiv:
   bit_size: 3
   variants:
   - name: Val0
