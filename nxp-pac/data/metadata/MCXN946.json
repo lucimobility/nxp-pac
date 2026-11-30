@@ -3273,7 +3273,7 @@
     },
     {
       "name": "RTC0",
-      "block": "mcx/n/n9/RTC::RtcAlpha",
+      "block": "mcx/n/n9/RTC::Rtc",
       "address": "0x4004C000",
       "signals": [
         {

@@ -1,3 +1,7 @@
+# MCXAP172M240F70RM Rev. 1 chapter 38; MCXNP184M150F70RM Rev. 7 chapter 50.
+# The MCX A5 and MCX N RTCs are the same IRTC. MCX N lacks BCD mode, the
+# countdown timer and tamper detection; those registers and fields are
+# MCX A only. Both families take the 8-bit STATUS write-protect sequence.
 block/Rtc:
   description: Real Time Clock.
   items:
@@ -67,6 +71,7 @@ block/Rtc:
     bit_size: 16
     fieldset: Ier
   - name: cntdwn_timer
+    only_in: '^MCXA'
     description: Minutes Count Down Timer.
     byte_offset: 24
     bit_size: 16
@@ -92,48 +97,57 @@ block/Rtc:
     bit_size: 16
     fieldset: Compen
   - name: tamper_qscr
+    only_in: '^MCXA'
     description: Tamper Queue Status and Control.
     byte_offset: 46
     bit_size: 16
     fieldset: TamperQscr
   - name: ttsr_year
+    only_in: '^MCXA'
     description: Tamper Time Stamp Year.
     byte_offset: 48
     access: Read
     bit_size: 16
     fieldset: TtsrYear
   - name: tamper_scr
+    only_in: '^MCXA'
     description: Tamper Status and Control.
     byte_offset: 50
     bit_size: 16
     fieldset: TamperScr
   - name: filter01_cfg
+    only_in: '^MCXA'
     description: Tamper 01 Filter Configuration.
     byte_offset: 52
     bit_size: 16
     fieldset: Filter01Cfg
   - name: filter23_cfg
+    only_in: '^MCXA'
     description: Tamper 23 Filter Configuration.
     byte_offset: 54
     bit_size: 16
     fieldset: Filter23Cfg
   - name: filter45_cfg
+    only_in: '^MCXA'
     description: Tamper 05 Filter Configuration.
     byte_offset: 56
     bit_size: 16
     fieldset: Filter45Cfg
   - name: filter67_cfg
+    only_in: '^MCXA'
     description: Tamper 67 Filter Configuration.
     byte_offset: 58
     bit_size: 16
     fieldset: Filter67Cfg
   - name: tamper_queue
+    only_in: '^MCXA'
     description: Tamper Queue.
     byte_offset: 64
     access: Read
     bit_size: 16
     fieldset: TamperQueue
   - name: ctrl2
+    only_in: '^MCXA'
     description: Control 2.
     byte_offset: 66
     bit_size: 16
@@ -223,6 +237,7 @@ fieldset/Ctrl:
     bit_offset: 6
     bit_size: 1
   - name: bcd_en
+    only_in: '^MCXA'
     description: "BCD Mode Enable.\n\nRaw bit values: false (0) = BinaryMode: Binary mode.; true (1) = BcdMode: BCD mode."
     bit_offset: 7
     bit_size: 1
@@ -452,10 +467,12 @@ fieldset/Ier:
   bit_size: 16
   fields:
   - name: tamper_ie
+    only_in: '^MCXA'
     description: Tamper Interrupt Enable.
     bit_offset: 0
     bit_size: 1
   - name: cnt_dn_timeout_ie
+    only_in: '^MCXA'
     description: Count Down Timer Timeout Interrupt Enable.
     bit_offset: 1
     bit_size: 1
@@ -520,10 +537,12 @@ fieldset/Isr:
   bit_size: 16
   fields:
   - name: tamper_is
+    only_in: '^MCXA'
     description: Tamper Interrupt Status.
     bit_offset: 0
     bit_size: 1
   - name: cnt_dn_timeout_is
+    only_in: '^MCXA'
     description: Count Down Timer Timeout Interrupt Status.
     bit_offset: 1
     bit_size: 1
@@ -604,6 +623,7 @@ fieldset/Status:
     bit_offset: 1
     bit_size: 1
   - name: dwn_cntr_inval_bit
+    only_in: '^MCXA'
     description: "Down Counter Invalidate Read/Write Access.\n\nRaw bit values: false (0) = Valid: Count down timer can be changed or read.; true (1) = Invalid: Count down timer (if running) is changing value and cannot be read or written."
     bit_offset: 4
     bit_size: 1
