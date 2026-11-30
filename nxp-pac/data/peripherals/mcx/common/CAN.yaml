@@ -1,6 +1,9 @@
+# MCXAP144M240F61RM / MCXAP172M240F70RM and MCXNP184M150F70RM Rev. 7
+# chapter 68: the same FlexCAN, with 32 message buffers and the enhanced RX
+# FIFO output at 2000h-204Bh on both families.
 
 includes:
-  - ../../common/CAN-fields.yaml
+  - CAN-fields.yaml
 block/Can:
   description: CAN.
   items:

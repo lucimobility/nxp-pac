@@ -11317,7 +11317,7 @@
     },
     {
       "name": "CAN0",
-      "block": "mcx/n/n9/CAN::CanAlpha",
+      "block": "mcx/n/n9/CAN::Can",
       "address": "0x400D4000",
       "signals": [
         {
@@ -11384,7 +11384,7 @@
     },
     {
       "name": "CAN1",
-      "block": "mcx/n/n9/CAN::CanAlpha",
+      "block": "mcx/n/n9/CAN::Can",
       "address": "0x400D8000",
       "signals": [
         {

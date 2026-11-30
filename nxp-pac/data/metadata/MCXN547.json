@@ -10898,7 +10898,7 @@
     },
     {
       "name": "CAN0",
-      "block": "mcx/n/n5/CAN::CanAlpha",
+      "block": "mcx/n/n5/CAN::Can",
       "address": "0x400D4000",
       "signals": [
         {
