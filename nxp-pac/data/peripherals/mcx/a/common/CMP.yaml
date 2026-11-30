@@ -473,9 +473,9 @@ enum/Msel:
     description: Input 4m.
     value: 4
   - name: Input5
-    description: Input 5. Connected only on A5; reserved in the A2 chip-specific input table.
+    description: Input 5. Connected on A5 and MCXN; reserved in the A2 chip-specific input table.
     value: 5
-    only_in: ^MCXA(286|287|456|457|536|537|556|557|566|567|577)$
+    only_in: ^(MCXA(286|287|456|457|536|537|556|557|566|567|577)|MCXN[0-9]+)$
   - name: Input7
     description: Internal DAC output.
     value: 7
@@ -498,9 +498,9 @@ enum/Psel:
     description: Input 4p.
     value: 4
   - name: Input5
-    description: Input 5. Connected only on A5; reserved in the A2 chip-specific input table.
+    description: Input 5. Connected on A5 and MCXN; reserved in the A2 chip-specific input table.
     value: 5
-    only_in: ^MCXA(286|287|456|457|536|537|556|557|566|567|577)$
+    only_in: ^(MCXA(286|287|456|457|536|537|556|557|566|567|577)|MCXN[0-9]+)$
   - name: Input7
     description: Internal DAC output.
     value: 7

@@ -3280,7 +3280,7 @@
     },
     {
       "name": "CMP0",
-      "block": "mcx/n/n5/CMP::CmpAlpha",
+      "block": "mcx/n/n5/CMP::Cmp",
       "address": "0x40051000",
       "signals": [
         {
@@ -3377,7 +3377,7 @@
     },
     {
       "name": "CMP1",
-      "block": "mcx/n/n5/CMP::CmpAlpha",
+      "block": "mcx/n/n5/CMP::Cmp",
       "address": "0x40052000",
       "signals": [
         {
@@ -3474,7 +3474,7 @@
     },
     {
       "name": "CMP2",
-      "block": "mcx/n/n5/CMP::CmpAlpha",
+      "block": "mcx/n/n5/CMP::Cmp",
       "address": "0x40053000",
       "signals": [
         {

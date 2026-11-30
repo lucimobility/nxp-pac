@@ -1,0 +1,74 @@
+# MCXNP184M150F70RM Rev. 7, sections 44.1 and 44.7; MCXN23XRM Rev. 4 agrees.
+# The register model is the MCXA low-power comparator's. CCR0[CMP_STOP_EN]
+# (bit 1, reset 1) is in the manual but missing from the vendor XML.
+# RRCR0[RR_TRG_SEL] selects the internal or external round-robin trigger.
+# CMP2's RRCR0[RR_EXTTRG_SEL] is not modelled; CMP0 and CMP1 have only
+# external trigger source 0 (section 44.1.3).
+includes:
+- ../../a/common/CMP.yaml
+block/Cmp:
+  description: Low-power comparator. Registers require word writes; byte, halfword and word reads are supported. Input connections are instance-specific.
+  items:
+  - name: verid
+    description: Version ID.
+    byte_offset: 0
+    access: Read
+    fieldset: Verid
+  - name: param
+    description: Parameter.
+    byte_offset: 4
+    access: Read
+    fieldset: Param
+  - name: ccr0
+    description: Comparator Control Register 0.
+    byte_offset: 8
+    fieldset: Ccr0
+  - name: ccr1
+    description: Comparator Control Register 1.
+    byte_offset: 12
+    fieldset: Ccr1
+  - name: ccr2
+    description: Comparator Control Register 2.
+    byte_offset: 16
+    fieldset: Ccr2
+  - name: dcr
+    description: DAC Control.
+    byte_offset: 24
+    fieldset: Dcr
+  - name: ier
+    description: Interrupt Enable.
+    byte_offset: 28
+    fieldset: Ier
+  - name: csr
+    description: Comparator status. CFR/CFF/RRF are write-one-to-clear, COUT is read-only. DMA can clear edge flags.
+    byte_offset: 32
+    fieldset: Csr
+  - name: rrcr0
+    description: Round Robin Control Register 0.
+    byte_offset: 36
+    fieldset: Rrcr0
+  - name: rrcr1
+    description: Round Robin Control Register 1.
+    byte_offset: 40
+    fieldset: Rrcr1
+  - name: rrcsr
+    description: Round Robin Control and Status.
+    byte_offset: 44
+    fieldset: Rrcsr
+  - name: rrsr
+    description: Round-robin channel change flags. Write one to clear the intended flags.
+    byte_offset: 48
+    fieldset: Rrsr
+  - name: rrcr2
+    description: Round Robin Control Register 2.
+    byte_offset: 56
+    fieldset: Rrcr2
+fieldset/Rrcr0:
+  extends: Rrcr0Base
+  bit_size: 32
+  reset_value: 0
+  fields:
+  - name: rr_trg_sel
+    description: "Round-Robin Trigger Select.\n\nRaw bit values: false (0) = External trigger.; true (1) = Internal trigger."
+    bit_offset: 1
+    bit_size: 1
