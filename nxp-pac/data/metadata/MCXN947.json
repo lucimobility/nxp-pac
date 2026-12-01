@@ -733,6 +733,24 @@
   },
   "peripherals": [
     {
+      "name": "CLKOUT",
+      "signals": [
+        {
+          "name": "CLKOUT",
+          "pins": [
+            {
+              "pin": "P2_2",
+              "alt": 1
+            },
+            {
+              "pin": "P3_6",
+              "alt": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "SYSCON0",
       "block": "mcx/n/common/SYSCON",
       "address": "0x40000000",
